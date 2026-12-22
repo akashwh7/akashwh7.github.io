@@ -1,21 +1,23 @@
 /* ==========================================================================
-   Centralized Portfolio Data — Edit this single block to personalize
+   Centralized Portfolio Data — Sourced from Akash Mehta's Resume & Projects
    ========================================================================== */
 
 const PORTFOLIO_DATA = {
   profile: {
     name: "Akash Mehta",
     monogram: "am.",
-    eyebrow: "AI Engineer · DevOps & Platform",
-    location: "Bengaluru, IN · UTC+5:30",
-    availability: "Open to senior & advisory roles",
-    email: "avm@gmail.com",
+    eyebrow: "Senior Consultant · DevOps & MLOps",
+    location: "Pune, Maharashtra, India · UTC+5:30",
+    availability: "Senior Consultant at Deloitte",
+    email: "akash.mehta@hotmail.com",
     github: "https://github.com/akashwh7",
     linkedin: "https://linkedin.com/in/akashwh7",
+    summary:
+      "DevOps and MLOps professional with 6+ years of experience designing, automating, deploying, and operating cloud-native platforms across AWS, Google Cloud, and on-premises environments. Experienced in Kubernetes architecture, infrastructure as code, CI/CD, ML workflow orchestration, GenAI/ML service deployment, and cloud cost optimization.",
     metrics: [
-      { value: "99.98%", label: "Production inference & API uptime across 3 regions" },
-      { value: "4.2×", label: "Throughput gain from vLLM tuning & prefix caching" },
-      { value: "54%", label: "GPU & cloud spend saved via Karpenter spot pools" }
+      { value: "90%", label: "Reported cost savings migrating GKE to Google Cloud Run (+40% performance)" },
+      { value: "2,800+", label: "Retail stores supported by air-gapped multi-master RKE2 Kubernetes" },
+      { value: "6+ yrs", label: "DevOps, MLOps & GenAI platform delivery · 7 Deloitte awards" }
     ]
   },
 
@@ -23,7 +25,7 @@ const PORTFOLIO_DATA = {
     {
       id: "scriptify",
       category: "devops",
-      categoryLabel: "DevOps & Platform",
+      categoryLabel: "DevOps & Cloud",
       year: "2026",
       title: "Scriptify — Developer Self-Service Portal",
       summary:
@@ -61,457 +63,404 @@ ai:
   litellm_key: { enabled: true, team: "platform-apps" }`
     },
     {
-      id: "multi-agent-rag",
-      category: "ai",
-      categoryLabel: "AI & ML",
-      year: "2026",
-      title: "Multi-Agent Enterprise RAG Platform",
-      summary:
-        "Hybrid dense + BM25 retrieval platform with tool-calling agents, citation verification, and automated regression evals serving 1.4M monthly queries.",
-      impact: "380ms p95 · 94% citation accuracy",
-      image: "assets/ai-system.jpg",
-      imageAlt: "Layered frosted glass prism sculpture representing vector retrieval pathways",
-      role: "Lead AI Engineer",
-      stack: ["Python", "LangGraph", "Qdrant", "vLLM", "FastAPI", "OpenTelemetry"],
-      metrics: [
-        { value: "380ms", label: "p95 retrieval + rerank latency" },
-        { value: "94%", label: "Grounded citation precision" },
-        { value: "1.4M", label: "Monthly production queries" }
-      ],
-      problem:
-        "Internal support and legal teams relied on a brittle single-prompt chatbot that hallucinated policy clauses and stalled under concurrent PDF ingestion.",
-      architecture: ["API Gateway", "Router Agent", "Hybrid Qdrant", "Cross-Encoder", "vLLM Serving", "Eval Trace"],
-      approach: [
-        "Built an asynchronous ingestion pipeline chunking technical PDFs with layout-aware parsing and incremental content-hash deduplication.",
-        "Combined Qdrant dense embeddings with sparse BM25 vectors and a distilled cross-encoder reranker to raise recall@5 from 68% to 93%.",
-        "Added deterministic golden-set evaluation in GitHub Actions to block prompt or index changes that regress faithfulness."
-      ],
-      snippetTitle: "eval_gate.py",
-      snippet: `def enforce_rag_gate(report: EvalReport) -> None:
-    thresholds = {
-        "faithfulness": 0.92,
-        "recall_at_5": 0.90,
-        "p95_latency_ms": 450,
-    }
-    for metric, limit in thresholds.items():
-        actual = getattr(report, metric)
-        failed = actual > limit if "latency" in metric else actual < limit
-        if failed:
-            raise SystemExit(f"Gate failed: {metric}={actual} (limit={limit})")`
-    },
-    {
-      id: "gpu-kubernetes-platform",
+      id: "gke-to-cloud-run",
       category: "devops",
-      categoryLabel: "DevOps & Platform",
-      year: "2026",
-      title: "Self-Healing GPU Kubernetes Cluster",
+      categoryLabel: "DevOps & Cloud",
+      year: "2022",
+      title: "GKE to Google Cloud Run Migration",
       summary:
-        "Multi-AZ EKS GPU platform powered by Karpenter, NVIDIA MIG slicing, and automated node-drain recovery to run mixed training and inference workloads.",
-      impact: "54% lower GPU bill · 99.98% SLA",
+        "Led the migration of a Google Kubernetes Engine (GKE)-based architecture to serverless Google Cloud Run — cutting cluster overhead and earning a Deloitte Applause Award.",
+      impact: "90% cost savings · +40% performance",
       image: "assets/gpu-cluster.jpg",
-      imageAlt: "Matte black data center blades and fiber-optic cables with muted teal status lights",
-      role: "Staff DevOps & Platform Engineer",
-      stack: ["Kubernetes", "EKS", "Karpenter", "Terraform", "DCGM", "Prometheus"],
+      imageAlt: "Matte black server infrastructure and clean fiber-optic cabling",
+      role: "Senior Consultant · Deloitte",
+      stack: ["Google Cloud Run", "GKE", "Docker", "Terraform", "CI/CD", "Anthos Service Mesh"],
       metrics: [
-        { value: "54%", label: "Monthly GPU compute cost reduction" },
-        { value: "99.98%", label: "Inference availability across 3 AZs" },
-        { value: "42s", label: "Median cold GPU node join time" }
+        { value: "90%", label: "Reported infrastructure cost savings" },
+        { value: "+40%", label: "Reported application performance improvement" },
+        { value: "Awarded", label: "Deloitte Applause Award · Aug 2022" }
       ],
       problem:
-        "Static on-demand A100 node groups sat at 29% utilization overnight while daytime traffic spikes triggered queue timeouts and manual ops intervention.",
-      architecture: ["Ingress ALB", "Karpenter Pool", "MIG A100s", "Spot Fallback", "DCGM Exporter", "Alertmanager"],
+        "Maintaining always-on GKE clusters for spiky stateless services introduced unnecessary node management overhead, idle compute costs, and slower operational scaling.",
+      architecture: ["GKE Workloads", "Container Audit", "IaC Modules", "CI/CD Deploy", "Cloud Run", "Observability"],
       approach: [
-        "Designed tiered Karpenter NodePools pairing reserved capacity for baseline traffic with diversified L4/A10G spot instances for bursts.",
-        "Pre-baked containerd images with model weights mirrored on NVMe EBS snapshots, cutting pod startup from 6 minutes to 42 seconds.",
-        "Automated XID GPU hardware fault detection using DCGM exporter webhooks to cordon, drain, and replace degraded hosts without dropping requests."
+        "Assessed existing GKE services, sidecar dependencies, and traffic patterns to isolate workloads suited for serverless container execution.",
+        "Re-architected deployment pipelines and Terraform infrastructure definitions to roll out services seamlessly onto Google Cloud Run.",
+        "Validated performance and billing impact post-migration, delivering reported 90% cost savings and a 40% performance gain."
       ],
-      snippetTitle: "karpenter-gpu-pool.yaml",
-      snippet: `apiVersion: karpenter.sh/v1
-kind: NodePool
-metadata:
-  name: inference-gpu-burst
-spec:
-  template:
-    spec:
-      requirements:
-        - key: karpenter.sh/capacity-type
-          operator: In
-          values: ["spot", "on-demand"]
-        - key: node.kubernetes.io/instance-type
-          operator: In
-          values: ["g6.2xlarge", "g5.2xlarge", "g5.4xlarge"]
-  disruption:
-    consolidationPolicy: WhenEmptyOrUnderutilized
-    consolidateAfter: 90s`
-    },
-    {
-      id: "zero-downtime-model-serving",
-      category: "mlops",
-      categoryLabel: "MLOps",
-      year: "2025",
-      title: "Zero-Downtime Model Serving Pipeline",
-      summary:
-        "Progressive canary delivery for fine-tuned LLMs and vision models using Argo Rollouts, shadow traffic mirroring, and automated TTFT rollback gates.",
-      impact: "4.2× throughput · 0 failed cutovers",
-      image: "assets/mlops-pipeline.jpg",
-      imageAlt: "Precision milled graphite blocks and sage glass plates arranged in linear flow",
-      role: "MLOps Engineer",
-      stack: ["Argo Rollouts", "vLLM", "Triton", "Envoy", "MLflow", "Grafana"],
-      metrics: [
-        { value: "4.2×", label: "Tokens/sec per GPU dollar" },
-        { value: "0", label: "Customer-facing model regressions" },
-        { value: "12 min", label: "Commit-to-canary promotion time" }
-      ],
-      problem:
-        "Replacing production weights previously required manual blue/green DNS flips with no live latency or output-drift telemetry until users reported issues.",
-      architecture: ["MLflow Registry", "Cosign Sign", "Argo Rollouts", "Shadow Traffic", "vLLM Pods", "Prometheus Gate"],
-      approach: [
-        "Packaged versioned model artifacts with Cosign signatures and deployed them declaratively through GitOps pull requests.",
-        "Configured Envoy to mirror 5% of production prompts to candidate models before shifting real user traffic across 10% -> 50% -> 100% steps.",
-        "Tied Argo Rollouts AnalysisTemplates directly to Time-To-First-Token (TTFT), error rate, and JSON schema validity."
-      ],
-      snippetTitle: "rollout-analysis.yaml",
-      snippet: `apiVersion: argoproj.io/v1alpha1
-kind: AnalysisTemplate
-metadata:
-  name: llm-ttft-gate
-spec:
-  metrics:
-    - name: ttft-p95-ms
-      interval: 60s
-      successCondition: result[0] < 320
-      failureLimit: 2
-      provider:
-        prometheus:
-          address: http://prometheus.monitoring:9090
-          query: |
-            histogram_quantile(0.95, sum(rate(vllm:time_to_first_token_seconds_bucket[2m])) by (le)) * 1000`
-    },
-    {
-      id: "gitops-multi-region",
-      category: "devops",
-      categoryLabel: "DevOps & Platform",
-      year: "2025",
-      title: "GitOps Multi-Region Cloud Foundation",
-      summary:
-        "Reusable Terraform module catalog and ArgoCD fleet spanning AWS us-east-1, eu-central-1, and ap-south-1 with OPA policy enforcement.",
-      impact: "14× faster env setup · 0 drift",
-      image: "assets/gpu-cluster.jpg",
-      imageAlt: "Clean geometric fiber cabling on dark server racks",
-      role: "Senior DevOps Engineer",
-      stack: ["Terraform", "ArgoCD", "AWS", "OPA Gatekeeper", "GitHub Actions", "Vault"],
-      metrics: [
-        { value: "14×", label: "Faster ephemeral staging spin-up" },
-        { value: "3", label: "Active-active AWS regions" },
-        { value: "100%", label: "Signed & policy-checked PRs" }
-      ],
-      problem:
-        "Environment drift across manually configured VPCs and IAM policies created multi-day outages and slowed SOC 2 compliance audits.",
-      architecture: ["GitHub PR", "Terraform Plan", "OPA Policies", "ArgoCD Sync", "Vault Secrets", "3 AWS Regions"],
-      approach: [
-        "Standardized networking, EKS, RDS, and KMS encryption into versioned Terraform modules validated on every PR via Atlantis.",
-        "Eliminated static credentials across CI/CD using GitHub OIDC federation and HashiCorp Vault dynamic secrets.",
-        "Enforced egress, resource limits, and image-signing policies at admission time with OPA Gatekeeper."
-      ],
-      snippetTitle: "main.tf",
-      snippet: `module "platform_region" {
-  for_each = toset(["us-east-1", "eu-central-1", "ap-south-1"])
-  source   = "git::https://github.com/org/tf-modules//region?ref=v3.4.0"
+      snippetTitle: "cloud-run.tf",
+      snippet: `resource "google_cloud_run_v2_service" "app" {
+  name     = "workload-service"
+  location = var.region
 
-  region               = each.key
-  cluster_version      = "1.31"
-  enable_kms_envelope  = true
-  enable_vpc_flow_logs = true
+  template {
+    scaling {
+      min_instance_count = 0
+      max_instance_count = 20
+    }
+    containers {
+      image = var.container_image
+    }
+  }
 }`
     },
     {
-      id: "llm-observability-finops",
-      category: "mlops",
-      categoryLabel: "MLOps",
+      id: "airgapped-rke2",
+      category: "devops",
+      categoryLabel: "DevOps & Cloud",
       year: "2024",
-      title: "LLM Observability & Token FinOps Gateway",
+      title: "Air-Gapped Multi-Master RKE2 Cluster",
       summary:
-        "Centralized AI gateway adding semantic caching, per-tenant token budgets, automatic model fallback, and OpenTelemetry span tracing.",
-      impact: "41% lower token spend · <18ms overhead",
-      image: "assets/mlops-pipeline.jpg",
-      imageAlt: "Overhead sequence of milled aluminum and sage glass optical plates",
-      role: "AI Platform Engineer",
-      stack: ["Go", "Redis Vector", "OpenTelemetry", "Grafana Tempo", "LiteLLM", "Kubernetes"],
+        "Designed and configured a highly available, multi-master RKE2 Kubernetes cluster inside an air-gapped on-premises VMware vSphere environment supporting 2,800+ retail stores.",
+      impact: "2,800+ stores · HA air-gapped K8s",
+      image: "assets/gpu-cluster.jpg",
+      imageAlt: "Clean geometric fiber cabling on dark enterprise server racks",
+      role: "Senior Consultant · Deloitte (Kroger)",
+      stack: ["RKE2", "Kubernetes", "VMware vSphere", "Linux", "Helm", "Private Registry"],
       metrics: [
-        { value: "41%", label: "Reduction in monthly LLM API spend" },
-        { value: "18ms", label: "Median proxy routing overhead" },
-        { value: "28%", label: "Semantic cache hit ratio" }
+        { value: "2,800+", label: "Retail stores supported in production" },
+        { value: "HA", label: "Multi-master control plane architecture" },
+        { value: "Air-Gapped", label: "Zero public internet dependency on-prem" }
       ],
       problem:
-        "Six product squads called frontier LLM APIs directly with hardcoded keys, no cost attribution, and cascading downtime during provider rate limits.",
-      architecture: ["Product Apps", "Go AI Gateway", "Semantic Cache", "Budget Guard", "Multi-Provider", "OTel Tempo"],
+        "Edge/retail workloads needed resilient container orchestration inside a strictly isolated on-premises VMware vSphere environment with no direct outbound internet access.",
+      architecture: ["VMware vSphere", "Private Mirror", "RKE2 Masters", "Worker Nodes", "Helm Charts", "Store Traffic"],
       approach: [
-        "Built a lightweight proxy exposing an OpenAI-compatible interface with per-team virtual keys, rate limits, and cost tags.",
-        "Added Redis vector semantic caching for repetitive summarization and FAQ prompts, shaving 28% off upstream calls.",
-        "Routed requests across primary/fallback providers using circuit breakers and emitted full prompt-to-tool OpenTelemetry traces."
+        "Architected a multi-master RKE2 topology for control-plane high availability and fault tolerance across vSphere hosts.",
+        "Mirrored container images, OS packages, and Helm charts internally to support repeatable offline upgrades and rollbacks.",
+        "Delivered the broader containerization strategy recognized with a Deloitte Applause Award in March 2024."
       ],
-      snippetTitle: "routing-policy.yaml",
-      snippet: `routes:
-  - model_group: fast-extract
-    strategy: latency-based
-    semantic_cache: { enabled: true, threshold: 0.94 }
-    targets:
-      - provider: vllm-internal-l4
-        weight: 80
-      - provider: fallback-hosted-api
-        weight: 20`
+      snippetTitle: "rke2-config.yaml",
+      snippet: `write-kubeconfig-mode: "0644"
+cni: canal
+tls-san:
+  - rke2-api.internal.local
+system-default-registry: registry.internal.local
+disable:
+  - rke2-ingress-nginx`
     },
     {
-      id: "document-extraction-engine",
+      id: "genai-mlops-platform",
       category: "ai",
       categoryLabel: "AI & ML",
-      year: "2024",
-      title: "Fine-Tuned Document Extraction Engine",
+      year: "2026",
+      title: "GenAI Agents & MLOps Workflow Platform",
       summary:
-        "LoRA fine-tuned 8B model extracting validated JSON schemas from invoices, bills of lading, and lab reports at 12× lower cost than frontier APIs.",
-      impact: "97.6% field F1 · 12× lower cost",
+        "Deployed machine learning services and generative AI agents across AWS and GCP, orchestrating pipelines with AWS AgentCore, SageMaker, Vertex AI Pipelines, Cloud Composer, and Langfuse observability.",
+      impact: "AWS + GCP · Langfuse award",
       image: "assets/ai-system.jpg",
-      imageAlt: "Abstract architectural glass prism representing structured extraction",
-      role: "AI Engineer",
-      stack: ["PyTorch", "PEFT / LoRA", "Ray", "Pydantic", "PostgreSQL", "Docker"],
+      imageAlt: "Layered frosted glass prism sculpture representing AI workflows and retrieval pathways",
+      role: "Senior Consultant · Deloitte",
+      stack: ["AWS AgentCore", "AWS SageMaker", "Vertex AI", "Kubeflow", "Cloud Composer", "Langfuse", "Python"],
       metrics: [
-        { value: "97.6%", label: "Schema-validated field F1 score" },
-        { value: "12×", label: "Cost savings vs. frontier vision API" },
-        { value: "65k", label: "Documents processed daily" }
+        { value: "Dual-Cloud", label: "GenAI & ML services across AWS and GCP" },
+        { value: "Orchestrated", label: "Airflow, Vertex AI Pipelines & SageMaker" },
+        { value: "Awarded", label: "Applause Award · Langfuse dashboards (Jan 2026)" }
       ],
       problem:
-        "Logistics customers uploaded heterogeneous scanned PDFs where regex templates broke daily and frontier multimodal APIs blew past unit-economics targets.",
-      architecture: ["S3 Upload", "OCR Worker", "LoRA 8B Model", "JSON Grammar", "Review Queue", "Postgres"],
+        "Data science and AI teams needed scalable, repeatable orchestration across both AWS and Google Cloud — plus visibility into GenAI agent latency and performance regressions in production.",
+      architecture: ["Data Prep", "Airflow / Glue", "SageMaker / Vertex", "AgentCore", "Langfuse Trace", "Dashboards"],
       approach: [
-        "Curated 4,500 de-identified documents with dual-reviewer annotations and trained a domain-specific LoRA adapter on Ray.",
-        "Applied grammar-constrained decoding to guarantee 100% valid Pydantic schemas without retry loops.",
-        "Routed low-confidence fields (<0.82) to a lightweight human-in-the-loop queue feeding weekly fine-tuning datasets."
+        "Deployed ML services and generative AI agents across AWS and GCP with reproducible pipeline orchestration using Cloud Composer (Apache Airflow), Vertex AI Pipelines (Kubeflow), AWS SageMaker, and AWS AgentCore.",
+        "Diagnosed and resolved complex Langfuse performance bottlenecks and built monitoring dashboards — earning a Deloitte Applause Award in January 2026.",
+        "Supported data science teams with AWS Glue, Databricks Asset Bundles, Conda, and FastAPI service packaging."
       ],
-      snippetTitle: "constrained_decode.py",
-      snippet: `response = client.chat.completions.create(
-    model="doc-extract-8b-lora-v4",
-    temperature=0.0,
-    messages=[{"role": "user", "content": ocr_markdown}],
-    extra_body={"guided_json": InvoiceSchema.model_json_schema()},
-)`
+      snippetTitle: "vertex_pipeline.py",
+      snippet: `@dsl.pipeline(name="ml-training-and-deploy")
+def ml_workflow(project: str, region: str, model_uri: str):
+    prep = prepare_data_op(project=project, region=region)
+    train = train_model_op(dataset=prep.outputs["output_dataset"])
+    evaluate = eval_gate_op(model=train.outputs["model"])
+    with dsl.If(evaluate.outputs["approved"] == True):
+        deploy_endpoint_op(model=train.outputs["model"], uri=model_uri)`
+    },
+    {
+      id: "secure-cicd-governance",
+      category: "mlops",
+      categoryLabel: "MLOps & Sec",
+      year: "2025",
+      title: "Secure CI/CD, OIDC & Policy Governance",
+      summary:
+        "Standardized end-to-end CI/CD pipelines for FastAPI, Spring Boot, React, and Node.js with SonarQube, Snyk, keyless OIDC, cross-account AWS IAM, OPA Gatekeeper, and Anthos Service Mesh.",
+      impact: "Keyless OIDC · OPA + Snyk + SonarQube",
+      image: "assets/mlops-pipeline.jpg",
+      imageAlt: "Precision milled graphite blocks and sage glass plates arranged in linear flow",
+      role: "Senior Consultant · Deloitte",
+      stack: ["GitHub Actions", "OIDC", "OPA Gatekeeper", "SonarQube", "Snyk", "Anthos Service Mesh", "Dynatrace"],
+      metrics: [
+        { value: "4 Runtimes", label: "FastAPI, Spring Boot, React & Node.js pipelines" },
+        { value: "Zero Keys", label: "Keyless OIDC & cross-account IAM trust policies" },
+        { value: "Awarded", label: "Spot Award · Anthos Service Mesh (Dec 2022)" }
+      ],
+      problem:
+        "Enterprise delivery teams across multiple cloud accounts needed consistent security gates, policy enforcement, and observability without long-lived static CI credentials.",
+      architecture: ["GitHub PR", "Sonar + Snyk", "OIDC Auth", "Cross-Acct IAM", "OPA Gatekeeper", "Service Mesh"],
+      approach: [
+        "Built automated CI/CD workflows integrating unit testing, SonarQube code quality checks, Snyk vulnerability scanning, and JFrog artifact publishing.",
+        "Configured cross-account cloud integrations, trust policies, IAM roles, and keyless OIDC authentication for pipelines.",
+        "Enforced Kubernetes guardrails via OPA Gatekeeper and improved GKE observability/sidecar proxy management with Anthos Service Mesh and Dynatrace."
+      ],
+      snippetTitle: "ci-security-gate.yml",
+      snippet: `permissions:
+  id-token: write
+  contents: read
+jobs:
+  build-and-scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run unit tests & SonarQube
+        run: pytest && sonar-scanner
+      - name: Snyk security scan
+        uses: snyk/actions/python@master`
+    },
+    {
+      id: "digitalocean-aws-migration",
+      category: "devops",
+      categoryLabel: "DevOps & Cloud",
+      year: "2021",
+      title: "DigitalOcean to AWS Fleet Migration",
+      summary:
+        "Migrated 40+ web, database, and DNS applications from DigitalOcean to AWS within one month while managing 90+ Linux servers running LEMP/LAMP stacks.",
+      impact: "40+ apps in 1 mo · 90+ Linux hosts",
+      image: "assets/gpu-cluster.jpg",
+      imageAlt: "Server blades and structured network cabling representing cloud migration",
+      role: "System Administrator · Skovian",
+      stack: ["AWS", "Linux", "LEMP / LAMP", "Nginx", "Apache", "SSL/TLS", "DNS", "Bash"],
+      metrics: [
+        { value: "40+", label: "Web, database & DNS apps migrated in 1 month" },
+        { value: "90+", label: "Linux production servers managed" },
+        { value: "Awarded", label: "Employee of the Month · Skovian" }
+      ],
+      problem:
+        "Production workloads spread across DigitalOcean droplets needed rapid consolidation onto AWS with minimal disruption, hardened SSL/TLS, and clean DNS cutovers.",
+      architecture: ["DO Droplets", "Audit & Backup", "AWS Setup", "DB Sync", "DNS Cutover", "SSL / Ops"],
+      approach: [
+        "Planned and executed cutovers for 40+ web, database, and DNS applications from DigitalOcean to AWS inside a single month.",
+        "Managed 90+ Linux servers (LEMP/LAMP) with automated Shell maintenance scripts to eliminate repetitive manual tasks.",
+        "Maintained SSL/TLS certificates and DNS records for high-traffic web services."
+      ],
+      snippetTitle: "backup_and_check.sh",
+      snippet: `#!/usr/bin/env bash
+set -euo pipefail
+STAMP=$(date +%Y%m%d-%H%M)
+tar -czf "/backups/www-${STAMP}.tar.gz" /var/www/
+nginx -t && systemctl is-active --quiet nginx`
     }
   ],
 
   pipeline: [
     {
-      id: "ingest",
+      id: "orchestrate",
       num: "01",
-      title: "Ingest & Embed",
-      subtitle: "Versioned data pipelines",
-      slo: "Freshness < 5 min",
-      desc: "Documents and event streams are parsed asynchronously, deduplicated by content hash, chunked with structural metadata, and indexed into hybrid vector + keyword storage.",
-      tools: ["Python", "Ray", "Kafka", "Qdrant", "dbt", "S3"],
-      filename: "pipeline_ingest.py",
-      code: `def index_document(doc: RawDoc) -> IndexResult:
-    digest = sha256(doc.bytes)
-    if store.has_version(doc.id, digest):
-        return IndexResult(status="skipped")
-    chunks = layout_chunker(doc, max_tokens=512, overlap=64)
-    vectors = embedder.encode_batch([c.text for c in chunks])
-    return store.upsert_atomic(doc.id, digest, chunks, vectors)`
+      title: "Data & ML Workflows",
+      subtitle: "Batch & pipeline orchestration",
+      slo: "AWS + GCP",
+      desc: "Automating data preparation and ML training pipelines across AWS Glue, SageMaker, Vertex AI Pipelines (Kubeflow), Cloud Composer (Apache Airflow), and Databricks Asset Bundles.",
+      tools: ["Vertex AI Pipelines", "Kubeflow", "Cloud Composer", "AWS SageMaker", "AWS Glue", "Databricks"],
+      filename: "dag_ml_pipeline.py",
+      code: `with DAG("ml_retrain_pipeline", schedule="@weekly", catchup=False) as dag:
+    ingest = PythonOperator(task_id="ingest_data", python_callable=run_glue_job)
+    train  = PythonOperator(task_id="train_model", python_callable=launch_sagemaker)
+    verify = PythonOperator(task_id="verify_metrics", python_callable=check_thresholds)
+    ingest >> train >> verify`
     },
     {
-      id: "eval",
+      id: "provision",
       num: "02",
-      title: "Train & Eval",
-      subtitle: "Automated quality gates",
-      slo: "Faithfulness ≥ 0.92",
-      desc: "Every prompt tweak, LoRA adapter, or retrieval change runs against a curated golden evaluation dataset in CI — measuring accuracy, groundedness, latency, and token cost before merge.",
-      tools: ["PyTorch", "PEFT / LoRA", "MLflow", "Ragas", "GitHub Actions"],
-      filename: "eval.yml",
-      code: `jobs:
-  eval-suite:
-    runs-on: self-hosted-gpu
-    steps:
-      - uses: actions/checkout@v4
-      - name: Run golden RAG evaluation
-        run: python -m evals.runner --suite core-v3 --fail-under 0.92
-      - name: Upload scorecard
-        run: mlflow log-artifact artifacts/scorecard.json`
+      title: "Infrastructure as Code",
+      subtitle: "Repeatable cloud foundations",
+      slo: "Terraform + CFN",
+      desc: "Provisioning AWS, GCP, and on-prem VMware vSphere environments with Terraform, AWS CloudFormation, Helm charts, and cross-account IAM/trust policies — plus self-service onboarding via Scriptify.",
+      tools: ["Terraform", "AWS CloudFormation", "Helm", "VMware vSphere", "Boto3", "Cloud SDK"],
+      filename: "irsa_role.tf",
+      code: `resource "aws_iam_role" "workload_irsa" {
+  name               = "\${var.service_name}-irsa"
+  assume_role_policy = data.aws_iam_policy_document.oidc_trust.json
+}
+
+resource "aws_iam_role_policy_attachment" "secrets_read" {
+  role       = aws_iam_role.workload_irsa.name
+  policy_arn = var.secrets_policy_arn
+}`
     },
     {
-      id: "build",
+      id: "ci-security",
       num: "03",
-      title: "Build & Scan",
-      subtitle: "Reproducible supply chain",
-      slo: "0 critical CVEs",
-      desc: "Minimal distroless containers and model artifact manifests are built with pinned layers, SBOM generation, Trivy vulnerability checks, and keyless Cosign signing.",
-      tools: ["Docker Buildx", "Trivy", "Syft SBOM", "Cosign", "OPA"],
-      filename: "Dockerfile",
-      code: `FROM vllm/vllm-openai:v0.7.3@sha256:9c4a...
-WORKDIR /app
-COPY --chown=65532:65532 requirements.lock ./
-RUN pip install --no-cache-dir -r requirements.lock
-USER 65532
-ENTRYPOINT ["python3", "-m", "vllm.entrypoints.openai.api_server"]`
+      title: "CI/CD & Security Gates",
+      subtitle: "Keyless builds & scanning",
+      slo: "OIDC + Snyk + Sonar",
+      desc: "End-to-end GitHub Actions pipelines for FastAPI, Spring Boot, React, and Node.js with unit tests, SonarQube quality gates, Snyk vulnerability scanning, JFrog artifacts, and keyless OIDC auth.",
+      tools: ["GitHub Actions", "OIDC", "SonarQube", "Snyk", "JFrog", "Docker"],
+      filename: "pipeline.yml",
+      code: `permissions:
+  id-token: write
+  contents: read
+steps:
+  - uses: actions/checkout@v4
+  - run: npm test && sonar-scanner
+  - uses: snyk/actions/node@master
+  - run: docker build -t $JFROG_REGISTRY/$APP:$GITHUB_SHA .`
     },
     {
       id: "deploy",
       num: "04",
-      title: "Canary Deploy",
-      subtitle: "GitOps progressive rollout",
-      slo: "0 dropped requests",
-      desc: "ArgoCD syncs signed manifests into Kubernetes while Argo Rollouts shifts traffic incrementally (5% → 25% → 100%) using live TTFT, schema validity, and error-budget checks.",
-      tools: ["ArgoCD", "Argo Rollouts", "Terraform", "Karpenter", "Envoy"],
-      filename: "rollout-steps.yaml",
-      code: `strategy:
-  canary:
-    steps:
-      - setWeight: 5
-      - pause: { duration: 3m }
-      - analysis: { templates: [{ templateName: llm-ttft-gate }] }
-      - setWeight: 25
-      - pause: { duration: 5m }
-      - setWeight: 100`
+      title: "Kubernetes & Serverless",
+      subtitle: "Right-sized runtime delivery",
+      slo: "RKE2 · GKE · Cloud Run",
+      desc: "Operating HA multi-master RKE2 clusters in air-gapped environments alongside managed GKE and serverless Google Cloud Run deployments — governed by OPA Gatekeeper admission policies.",
+      tools: ["Kubernetes", "RKE2", "GKE", "Cloud Run", "OPA Gatekeeper", "Anthos Service Mesh"],
+      filename: "opa-constraint.yaml",
+      code: `apiVersion: constraints.gatekeeper.sh/v1beta1
+kind: K8sRequiredLabels
+metadata:
+  name: require-owner-label
+spec:
+  match:
+    kinds: [{ apiGroups: [""], kinds: ["Namespace"] }]
+  parameters:
+    labels: ["owner", "environment"]`
     },
     {
       id: "observe",
       num: "05",
-      title: "Observe & Scale",
-      subtitle: "SLO & GPU cost control",
-      slo: "99.98% uptime",
-      desc: "OpenTelemetry traces unify prompt calls, retrieval spans, and tool latency. DCGM GPU utilization drives Karpenter spot autoscaling and automated fault replacement.",
-      tools: ["OpenTelemetry", "Prometheus", "Grafana Tempo", "DCGM", "Alertmanager"],
-      filename: "alert-rules.yaml",
-      code: `- alert: LLMTimeToFirstTokenHigh
-  expr: |
-    histogram_quantile(0.95,
-      sum(rate(vllm:time_to_first_token_seconds_bucket[5m])) by (le)
-    ) > 0.40
-  for: 5m
-  labels: { severity: warning, team: ai-platform }`
+      title: "Observability & AI Ops",
+      subtitle: "Monitoring & LLM tracing",
+      slo: "Dynatrace + Langfuse",
+      desc: "Maintaining production reliability with Dynatrace, Anthos Service Mesh sidecar telemetry, LiteLLM virtual key governance, and Langfuse tracing/dashboards for GenAI agent performance.",
+      tools: ["Langfuse", "LiteLLM", "Dynatrace", "Anthos Service Mesh", "Python", "Bash"],
+      filename: "litellm_route.yaml",
+      code: `general_settings:
+  master_key: os.environ/LITELLM_MASTER_KEY
+  success_callback: ["langfuse"]
+  failure_callback: ["langfuse"]`
     }
   ],
 
   capabilities: [
     {
-      title: "AI Engineering",
-      subtitle: "Reliable, grounded, cost-aware intelligent systems",
+      title: "MLOps & AI/ML Engineering",
+      subtitle: "Scalable workflows, GenAI agent deployment & governance",
       items: [
         {
-          name: "LLM Systems & Agentic Workflows",
-          desc: "Production multi-agent orchestration with tool validation, deterministic state graphs, structured JSON outputs, and human-in-the-loop escalation."
+          name: "GenAI Agents & LLM Platform Ops",
+          desc: "Deploying generative AI agents across AWS and GCP using AWS AgentCore, LiteLLM key management, and Langfuse observability dashboards."
         },
         {
-          name: "Hybrid RAG & Retrieval",
-          desc: "End-to-end ingestion, semantic chunking, dense/BM25 hybrid search, cross-encoder reranking, and citation-backed grounding."
+          name: "ML Workflow Orchestration",
+          desc: "Building scalable pipelines with Vertex AI Pipelines (Kubeflow), Cloud Composer (Apache Airflow), AWS SageMaker, AWS Glue, and Databricks Asset Bundles."
         },
         {
-          name: "Fine-Tuning & Evaluation",
-          desc: "LoRA/QLoRA adaptation for domain tasks paired with CI-enforced golden eval suites tracking faithfulness, recall, and regression drift."
+          name: "Python, APIs & Automation",
+          desc: "Service packaging and platform scripting with FastAPI, Python, Boto3, Google Cloud SDK, Bash/Shell, psycopg, Conda, and Jupyter."
         },
         {
-          name: "Inference Optimization",
-          desc: "Quantization (FP8/AWQ), prefix caching, continuous batching with vLLM and Triton, and latency-cost routing across open and hosted models."
+          name: "Data & ML Foundations",
+          desc: "Supporting data science workflows with practical experience in pandas (basic), scikit-learn (basic), and PostgreSQL provisioning."
         }
       ]
     },
     {
-      title: "DevOps & Platform",
-      subtitle: "Resilient infrastructure that teams love shipping on",
+      title: "DevOps, Cloud & Security",
+      subtitle: "Cloud-native infrastructure across AWS, GCP & on-prem",
       items: [
         {
-          name: "Kubernetes & GPU Orchestration",
-          desc: "Multi-AZ EKS/GKE architecture, Karpenter autoscaling, NVIDIA MIG slicing, pod disruption safety, and automated hardware fault recovery."
+          name: "Kubernetes & Serverless Architecture",
+          desc: "HA multi-master RKE2 in air-gapped VMware vSphere, GKE, Google Cloud Run migrations, Docker, and parameterized Helm charts."
         },
         {
-          name: "Infrastructure as Code & GitOps",
-          desc: "Composable Terraform modules, ArgoCD fleet management, progressive Argo Rollouts, ephemeral PR environments, and drift elimination."
+          name: "Infrastructure as Code & Self-Service",
+          desc: "Terraform, AWS CloudFormation, architecture diagramming (draw.io), and internal developer portals like Scriptify."
         },
         {
-          name: "Observability & SRE",
-          desc: "Unified metrics, logs, and OpenTelemetry traces across microservices and LLM calls, SLO burn-rate alerting, and blameless incident automation."
+          name: "CI/CD, Security & Policy",
+          desc: "GitHub Actions pipelines for FastAPI, Spring Boot, React & Node.js with SonarQube, Snyk, JFrog, OPA Gatekeeper, keyless OIDC, and cross-account IAM."
         },
         {
-          name: "Security & Cloud FinOps",
-          desc: "OIDC keyless CI/CD, HashiCorp Vault dynamic secrets, OPA Gatekeeper policies, Cosign supply-chain signing, and active spot/rightsizing governance."
+          name: "Observability & Linux Systems",
+          desc: "Anthos Service Mesh sidecar proxies, Dynatrace monitoring, and deep administration of RHEL, SUSE Linux, Ubuntu, and LEMP/LAMP fleets."
         }
       ]
     }
   ],
 
   stack: [
-    { label: "AI & ML", items: "Python · PyTorch · LangGraph · vLLM · Triton · PEFT / LoRA · Qdrant · pgvector" },
-    { label: "Infrastructure", items: "Kubernetes · EKS · Terraform · Karpenter · Docker · AWS · GCP · Linux" },
-    { label: "Delivery & MLOps", items: "ArgoCD · Argo Rollouts · GitHub Actions · MLflow · Ray · Envoy · Helm" },
-    { label: "Observability & Sec", items: "OpenTelemetry · Prometheus · Grafana · DCGM · Vault · OPA · Cosign" }
+    { label: "Cloud & IaC", items: "AWS · GCP · Kubernetes · RKE2 · GKE · Cloud Run · Docker · Helm · Terraform · CloudFormation" },
+    { label: "MLOps & AI/ML", items: "Vertex AI · AWS SageMaker · AgentCore · Kubeflow · Cloud Composer · AWS Glue · Databricks Bundles · Langfuse · LiteLLM" },
+    { label: "Security & Obs", items: "OPA Gatekeeper · OIDC · AWS IRSA & IAM · Anthos Service Mesh · Snyk · SonarQube · Dynatrace" },
+    { label: "Code & Tooling", items: "Python · Bash · Boto3 · Cloud SDK · FastAPI · PostgreSQL · psycopg · GitHub Actions · JFrog · Jira · Confluence" }
   ],
 
   experience: [
     {
-      period: "2021 — Present",
-      location: "Bengaluru, IN",
-      role: "Senior Consultant",
+      period: "April 2021 — Present",
+      location: "Pune, India",
+      role: "Senior Consultant – DevOps & AI Engineering",
       company: "Deloitte",
-      summary: "Leading AI engineering, MLOps, and cloud DevOps delivery across enterprise client engagements — designing production LLM workflows and resilient multi-region Kubernetes platforms.",
+      summary: "Key engagements: Pfizer (Healthcare) and Kroger (Consumer). Leading a team of 3 DevOps engineers across capacity planning, architecture reviews, and root cause analysis.",
       bullets: [
         "Designed and built Scriptify, a developer self-service portal automating starter app deployment (backend infrastructure, CI/CD pipelines, AWS IRSA roles, secrets, and Helm charts), PostgreSQL database/user provisioning, and LiteLLM key management.",
-        "Architected hybrid RAG and multi-agent LLM platforms handling 1.4M monthly queries at 380ms p95 latency and 94% citation precision.",
-        "Migrated GPU workloads to Karpenter-managed EKS pools with NVMe snapshot pre-warming, cutting monthly compute spend by 54%.",
-        "Standardized reusable Terraform modules across three AWS regions with Vault dynamic secrets and OPA Gatekeeper policy enforcement.",
-        "Rolled out GitOps canary deployments via Argo Rollouts tied to live TTFT and faithfulness gates, eliminating failed model cutovers."
+        "Deployed multiple machine learning services and generative AI agents across AWS and Google Cloud environments.",
+        "Led migration of a GKE-based architecture to Google Cloud Run, achieving reported cost savings of 90% and a 40% increase in performance.",
+        "Orchestrated AI/ML workflows using AWS AgentCore, SageMaker, Cloud Composer (Apache Airflow), and Vertex AI Pipelines (Kubeflow).",
+        "Designed and configured a highly available, multi-master RKE2 Kubernetes cluster in an air-gapped on-premises VMware vSphere environment supporting 2,800+ stores.",
+        "Implemented OPA Gatekeeper for policy management, keyless OIDC authentication, cross-account IAM/trust policies, and Anthos Service Mesh for observability and sidecar proxies.",
+        "Built end-to-end CI/CD pipelines for FastAPI, Spring Boot, React, and Node.js applications integrating unit testing, SonarQube, and Snyk security scanning.",
+        "Created solution architecture diagrams and provisioned infrastructure as code using Terraform and AWS CloudFormation.",
+        "Earned seven Deloitte Applause and Spot Awards for delivery, automation, containerization, release coordination, and operational improvements."
+      ]
+    },
+    {
+      period: "Sept 2020 — Mar 2021",
+      location: "Pune, India",
+      role: "System Administrator – Linux & AWS",
+      company: "Skovian",
+      summary: "Managed cloud migrations and production Linux infrastructure for web and database platforms.",
+      bullets: [
+        "Migrated more than 40 web, database, and DNS applications from DigitalOcean to AWS within one month; recognized as Employee of the Month.",
+        "Configured and managed a fleet of 90+ Linux servers running LEMP/LAMP stacks and automated routine maintenance to reduce manual intervention.",
+        "Managed SSL/TLS configurations and DNS for high-traffic web servers."
+      ]
+    },
+    {
+      period: "Mar 2020 — Aug 2020",
+      location: "Pune, India",
+      role: "System Administrator – Linux & AWS",
+      company: "Softenger",
+      summary: "Administered virtualized Linux web infrastructure with a focus on performance, hardening, and automation.",
+      bullets: [
+        "Improved Linux web server performance by 40% by identifying resource bottlenecks and disabling unnecessary processes.",
+        "Automated recurring maintenance, backup, and alerting tasks using Shell scripting to reduce manual effort and human error.",
+        "Managed user access, server hardening, and logging for Apache and Nginx web servers on VMware vSphere infrastructure."
       ]
     }
   ],
 
-  writing: [
-    {
-      id: "prefix-caching",
-      date: "Oct 2026",
-      readTime: "6 min read",
-      title: "Cutting vLLM tail latency by 62% with prefix caching",
-      excerpt: "Notes from tuning KV-cache hit rates, system prompt alignment, and chunked prefill on shared L4 nodes.",
-      body: [
-        "Most production RAG services repeat the exact same system prompt and few-shot instructions on every request. Without prefix caching, GPUs burn prefill compute recomputing identical KV blocks thousands of times an hour.",
-        "By normalizing prompt ordering (static policy instructions first, volatile retrieval chunks last) and enabling automatic prefix caching in vLLM alongside chunked prefill, we lifted cache hit rates to 71% and cut p95 Time-To-First-Token from 820ms down to 310ms.",
-        "The operational catch: sticky routing helps dramatically. Switching our Envoy ingress to consistent-hash routing keyed on tenant/template ID nearly doubled prefix cache efficiency without adding a single extra GPU."
-      ],
-      takeaways: [
-        "Order prompt templates from most static (system instructions) to most dynamic (user query).",
-        "Use consistent hashing on template/tenant IDs before adding horizontal GPU replicas.",
-        "Track vllm:gpu_prefix_cache_hit_rate directly next to p95 TTFT in Grafana."
-      ]
-    },
-    {
-      id: "spot-gpu-scheduling",
-      date: "Aug 2026",
-      readTime: "7 min read",
-      title: "Spot GPU scheduling without dropped inference requests",
-      excerpt: "How we pair Karpenter diversification, NVMe model mirrors, and graceful drain hooks for 99.98% uptime.",
-      body: [
-        "Teams often avoid spot GPUs for online inference because two-minute interruption notices feel incompatible with tight latency SLOs. The secret isn't hoping interruptions won't happen — it's making node replacement faster than your traffic headroom buffer.",
-        "We kept a thin reserved baseline pool covering 40% of average daytime load, then let Karpenter burst across multiple compatible GPU families (g6, g5) with instant fallback to on-demand when spot capacity thins.",
-        "Pre-loading quantized weights from local NVMe snapshots instead of pulling 16GB layers over object storage shaved cold-start pod readiness from 6 minutes to 42 seconds."
-      ],
-      takeaways: [
-        "Always diversify across 3+ GPU instance types to reduce simultaneous reclamation risk.",
-        "Keep a warm reserved floor and size pod disruption budgets carefully.",
-        "Measure full pod readiness time (node join + weight load + first token), not just EC2 boot time."
-      ]
-    },
-    {
-      id: "deterministic-llm-evals",
-      date: "May 2026",
-      readTime: "5 min read",
-      title: "Running deterministic LLM evals inside pull requests",
-      excerpt: "Why lightweight rubric gates beat manual vibe checks — and how to keep CI runs under 4 minutes.",
-      body: [
-        "Ship fast with prompts and you quickly discover that fixing one customer's edge case silently breaks three others. Traditional unit tests don't capture semantic regression, while full human QA is too slow for daily PRs.",
-        "We split our evaluation harness into two tiers: a fast 120-case smoke suite run on every PR (checking schema validity, retrieval recall@5, and refusal accuracy in under 4 minutes) and a nightly 1,200-case benchmark tracking long-horizon drift.",
-        "Pinning temperature to 0, caching judge outputs on unchanged chunks, and storing scorecards in GitHub PR comments made prompt engineering feel as disciplined as regular backend development."
-      ],
-      takeaways: [
-        "Separate fast PR gates (<4 min) from deep nightly benchmark runs.",
-        "Evaluate retrieval recall independently from generator faithfulness so failures are debuggable.",
-        "Version golden datasets alongside application code with explicit owner sign-off."
-      ]
-    }
-  ]
+  certifications: [
+    { name: "Anthropic Claude Certified Architect – Foundations", date: "Dec 2026" },
+    { name: "AWS Certified AI Practitioner", date: "Apr 2025" },
+    { name: "HashiCorp Certified: Terraform Associate", date: "Dec 2022" },
+    { name: "AWS Certified Solutions Architect – Professional", date: "Mar 2022" },
+    { name: "AWS Certified Solutions Architect – Associate", date: "Dec 2020" },
+    { name: "Red Hat Certified System Administrator (RHCSA)", date: "Mar 2018" }
+  ],
+
+  awards: [
+    { title: "Applause Award, Deloitte", date: "Jan 2026", detail: "Resolved complex Langfuse performance issues and established monitoring dashboards." },
+    { title: "Applause Award, Deloitte", date: "Sep 2025", detail: "Automated manual activities and improved efficiency and deliverable quality." },
+    { title: "Spot Award, Deloitte", date: "Apr 2025", detail: "Coordinated with the client and successfully delivered Release 1." },
+    { title: "Applause Award, Deloitte", date: "Dec 2024", detail: "Delivered critical client OKRs on time." },
+    { title: "Applause Award, Deloitte", date: "Mar 2024", detail: "Delivered the client containerization strategy." },
+    { title: "Spot Award, Deloitte", date: "Dec 2022", detail: "Implemented GKE sidecar proxy using Anthos Service Mesh, improving observability." },
+    { title: "Applause Award, Deloitte", date: "Aug 2022", detail: "Delivered GKE-to-Cloud Run migration with reported 90% cost savings and 40% performance improvement." },
+    { title: "Employee of the Month, Skovian", date: "2020–21", detail: "Completed DigitalOcean-to-AWS application and database migrations within one month." }
+  ],
+
+  education: {
+    degree: "Bachelor of Engineering (Computer Engineering)",
+    institution: "Gokhale College of Engineering (Pune University)",
+    meta: "2019 · First Class · Nashik, Maharashtra"
+  }
 };
 
 /* ==========================================================================
@@ -584,8 +533,7 @@ function updateMetaTheme(theme) {
    ========================================================================== */
 
 function renderMetrics() {
-  const container = $("#hero-metrics");
-  container.innerHTML = PORTFOLIO_DATA.profile.metrics
+  $("#hero-metrics").innerHTML = PORTFOLIO_DATA.profile.metrics
     .map(
       (m) => `
       <div class="metric-item">
@@ -685,7 +633,7 @@ function renderPipeline() {
         <p class="eyebrow" style="margin-bottom:6px">Stage ${escapeHtml(stage.num)}</p>
         <h3 class="pipeline-detail-title">${escapeHtml(stage.title)}</h3>
       </div>
-      <span class="pipeline-slo">SLO · ${escapeHtml(stage.slo)}</span>
+      <span class="pipeline-slo">${escapeHtml(stage.slo)}</span>
     </div>
     <p class="pipeline-detail-desc">${escapeHtml(stage.desc)}</p>
     <div class="pipeline-tools">
@@ -699,8 +647,9 @@ function renderPipeline() {
       <pre><code>${escapeHtml(stage.code)}</code></pre>
     </div>`;
 
-  const copyBtn = $("[data-copy-pipeline]", detail);
-  copyBtn.addEventListener("click", () => copyText(stage.code, `Copied ${stage.filename}`));
+  $("[data-copy-pipeline]", detail).addEventListener("click", () =>
+    copyText(stage.code, `Copied ${stage.filename}`)
+  );
 }
 
 function renderCapabilities() {
@@ -757,25 +706,37 @@ function renderExperience() {
     .join("");
 }
 
-function renderWriting() {
-  const list = $("#writing-list");
-  list.innerHTML = PORTFOLIO_DATA.writing
+function renderCredentials() {
+  $("#certs-list").innerHTML = PORTFOLIO_DATA.certifications
     .map(
-      (w) => `
-      <button type="button" class="writing-row" data-article-id="${escapeHtml(w.id)}" id="writing-${escapeHtml(w.id)}">
-        <span class="writing-date">${escapeHtml(w.date)}</span>
-        <span>
-          <span class="writing-title">${escapeHtml(w.title)}</span>
-          <span class="writing-excerpt">${escapeHtml(w.excerpt)}</span>
-        </span>
-        <span class="writing-meta">${escapeHtml(w.readTime)} →</span>
-      </button>`
+      (c) => `
+      <div class="cred-row">
+        <span class="cred-title">${escapeHtml(c.name)}</span>
+        <span class="cred-date">${escapeHtml(c.date)}</span>
+      </div>`
     )
     .join("");
 
-  $$(".writing-row", list).forEach((btn) => {
-    btn.addEventListener("click", () => openArticleModal(btn.dataset.articleId));
-  });
+  const edu = PORTFOLIO_DATA.education;
+  $("#education-block").innerHTML = `
+    <div class="edu-card">
+      <p class="cred-title">${escapeHtml(edu.degree)}</p>
+      <p class="cred-sub">${escapeHtml(edu.institution)}</p>
+      <p class="cred-date" style="margin-top:6px">${escapeHtml(edu.meta)}</p>
+    </div>`;
+
+  $("#awards-list").innerHTML = PORTFOLIO_DATA.awards
+    .map(
+      (a) => `
+      <div class="cred-row cred-row-stack">
+        <div class="cred-row-top">
+          <span class="cred-title">${escapeHtml(a.title)}</span>
+          <span class="cred-date">${escapeHtml(a.date)}</span>
+        </div>
+        <p class="cred-sub">${escapeHtml(a.detail)}</p>
+      </div>`
+    )
+    .join("");
 }
 
 function renderContactLinks() {
@@ -815,7 +776,7 @@ function buildArchSvg(steps) {
           : "";
       return `
         <rect x="${x}" y="22" width="${boxW}" height="48" rx="6" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1" />
-        <text x="${x + boxW / 2}" y="50" text-anchor="middle" fill="var(--text)" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="500">${escapeHtml(label)}</text>
+        <text x="${x + boxW / 2}" y="50" text-anchor="middle" fill="var(--text)" font-family="JetBrains Mono, monospace" font-size="10.2" font-weight="500">${escapeHtml(label)}</text>
         ${arrow}`;
     })
     .join("");
@@ -871,7 +832,7 @@ function openProjectModal(id) {
     </div>
 
     <div class="modal-section">
-      <h3>Problem</h3>
+      <h3>Context</h3>
       <p>${escapeHtml(p.problem)}</p>
     </div>
 
@@ -911,27 +872,6 @@ function openProjectModal(id) {
   );
 }
 
-function openArticleModal(id) {
-  const w = PORTFOLIO_DATA.writing.find((item) => item.id === id);
-  if (!w) return;
-
-  openModal(
-    `Engineering Note · ${w.date} · ${w.readTime}`,
-    `
-    <h2 class="modal-title" id="modal-title">${escapeHtml(w.title)}</h2>
-    <p class="modal-lead">${escapeHtml(w.excerpt)}</p>
-    <div class="modal-section">
-      ${w.body.map((para) => `<p style="margin-bottom:14px">${escapeHtml(para)}</p>`).join("")}
-    </div>
-    <div class="modal-section">
-      <h3>Key Takeaways</h3>
-      <ul>
-        ${w.takeaways.map((t) => `<li>${escapeHtml(t)}</li>`).join("")}
-      </ul>
-    </div>`
-  );
-}
-
 function openResumeModal() {
   const p = PORTFOLIO_DATA.profile;
   openModal(
@@ -946,6 +886,11 @@ function openResumeModal() {
         </p>
       </div>
       <button type="button" class="btn btn-sm btn-primary no-print" id="print-resume-btn">Print / Save PDF</button>
+    </div>
+
+    <div class="resume-block">
+      <h4>Summary</h4>
+      <p style="font-size:13.5px;color:var(--text-muted);line-height:1.6">${escapeHtml(p.summary)}</p>
     </div>
 
     <div class="resume-block">
@@ -967,6 +912,20 @@ function openResumeModal() {
     </div>
 
     <div class="resume-block">
+      <h4>Certifications</h4>
+      <ul style="padding-left:18px;font-size:13.5px;color:var(--text-muted);line-height:1.6">
+        ${PORTFOLIO_DATA.certifications.map((c) => `<li><strong style="color:var(--text)">${escapeHtml(c.name)}</strong> — ${escapeHtml(c.date)}</li>`).join("")}
+      </ul>
+    </div>
+
+    <div class="resume-block">
+      <h4>Education</h4>
+      <p style="font-size:13.5px;color:var(--text-muted)">
+        <strong style="color:var(--text)">${escapeHtml(PORTFOLIO_DATA.education.degree)}</strong> · ${escapeHtml(PORTFOLIO_DATA.education.institution)} (${escapeHtml(PORTFOLIO_DATA.education.meta)})
+      </p>
+    </div>
+
+    <div class="resume-block">
       <h4>Core Technical Stack</h4>
       ${PORTFOLIO_DATA.stack
         .map(
@@ -983,17 +942,15 @@ function openResumeModal() {
 }
 
 /* ==========================================================================
-   Navigation, Scroll, Form, Init
+   Navigation, Scroll & Init
    ========================================================================== */
 
 function initInteractions() {
-  // Header scroll border
   const header = $("#site-header");
   const onScroll = () => header.classList.toggle("is-scrolled", window.scrollY > 12);
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
 
-  // Mobile nav toggle
   const menuBtn = $("#mobile-menu-toggle");
   const mobileNav = $("#mobile-nav");
   menuBtn.addEventListener("click", () => {
@@ -1008,15 +965,12 @@ function initInteractions() {
     });
   });
 
-  // Hero copy email
   $("#hero-copy-email").addEventListener("click", () =>
     copyText(PORTFOLIO_DATA.profile.email, `Copied ${PORTFOLIO_DATA.profile.email}`)
   );
 
-  // Resume trigger
   $("#open-resume-btn").addEventListener("click", openResumeModal);
 
-  // Modal close handlers
   $("#modal-close").addEventListener("click", closeModal);
   backdrop.addEventListener("click", (e) => {
     if (e.target === backdrop) closeModal();
@@ -1025,28 +979,6 @@ function initInteractions() {
     if (e.key === "Escape" && !backdrop.hidden) closeModal();
   });
 
-  // Contact form
-  const form = $("#contact-form");
-  const status = $("#form-status");
-  form.addEventListener("submit", (e) => {
-    e.preventDefault();
-    const name = $("#contact-name").value.trim();
-    const email = $("#contact-email").value.trim();
-    const message = $("#contact-message").value.trim();
-
-    if (!name || !email || !email.includes("@") || message.length < 10) {
-      status.textContent = "Please enter your name, a valid email, and a short message.";
-      status.classList.add("is-error");
-      return;
-    }
-
-    status.classList.remove("is-error");
-    status.textContent = `Thanks, ${name} — message draft ready (wire a form endpoint to send live).`;
-    showToast("Message validated — ready to connect backend");
-    form.reset();
-  });
-
-  // Scroll reveal observer
   const reveals = $$(".reveal");
   if ("IntersectionObserver" in window) {
     const obs = new IntersectionObserver(
@@ -1074,7 +1006,7 @@ document.addEventListener("DOMContentLoaded", () => {
   renderPipeline();
   renderCapabilities();
   renderExperience();
-  renderWriting();
+  renderCredentials();
   renderContactLinks();
   initInteractions();
 });

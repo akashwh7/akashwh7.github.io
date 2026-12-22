@@ -1363,7 +1363,7 @@ h1, h2, h3, h4, p, ul, ol, dl, dd, figure {
   .hero-grid,
   .contact-grid,
   .credentials-layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .hero-media {
@@ -1371,7 +1371,12 @@ h1, h2, h3, h4, p, ul, ol, dl, dd, figure {
   }
 
   .pipeline-shell {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pipeline-rail,
+  .pipeline-detail {
+    min-width: 0;
   }
 
   .pipeline-rail {

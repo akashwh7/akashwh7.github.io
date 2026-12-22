@@ -12,7 +12,6 @@ const PORTFOLIO_DATA = {
     email: "avm@gmail.com",
     github: "https://github.com/akashwh7",
     linkedin: "https://linkedin.com/in/akashwh7",
-    x: "https://x.com/akashmehta",
     metrics: [
       { value: "99.98%", label: "Production inference & API uptime across 3 regions" },
       { value: "4.2×", label: "Throughput gain from vLLM tuning & prefix caching" },
@@ -793,10 +792,6 @@ function renderContactLinks() {
     <a href="${escapeHtml(p.linkedin)}" target="_blank" rel="noreferrer" class="contact-link-row" id="contact-linkedin-link">
       <span class="contact-link-label">LinkedIn</span>
       <span>in/akashwh7 ↗</span>
-    </a>
-    <a href="${escapeHtml(p.x)}" target="_blank" rel="noreferrer" class="contact-link-row" id="contact-x-link">
-      <span class="contact-link-label">X / Twitter</span>
-      <span>@akashmehta ↗</span>
     </a>`;
 }
 

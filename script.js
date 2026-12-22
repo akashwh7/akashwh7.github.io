@@ -244,7 +244,7 @@ jobs:
       snippet: `#!/usr/bin/env bash
 set -euo pipefail
 STAMP=$(date +%Y%m%d-%H%M)
-tar -czf "/backups/www-${STAMP}.tar.gz" /var/www/
+tar -czf "/backups/www-\${STAMP}.tar.gz" /var/www/
 nginx -t && systemctl is-active --quiet nginx`
     }
   ],
@@ -990,7 +990,7 @@ function initInteractions() {
           }
         });
       },
-      { threshold: 0.12 }
+      { threshold: 0.04 }
     );
     reveals.forEach((el) => obs.observe(el));
   } else {

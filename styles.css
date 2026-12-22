@@ -493,7 +493,13 @@ h1, h2, h3, h4, p, ul, ol, dl, dd, figure {
   gap: 6px;
   border-bottom: 1px solid var(--border);
   overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
   max-width: 100%;
+}
+
+.filter-tabs::-webkit-scrollbar {
+  display: none;
 }
 
 .filter-tab {
@@ -521,7 +527,7 @@ h1, h2, h3, h4, p, ul, ol, dl, dd, figure {
   position: absolute;
   left: 12px;
   right: 12px;
-  bottom: -1px;
+  bottom: 0;
   height: 2px;
   background: var(--accent);
 }
@@ -1440,6 +1446,20 @@ h1, h2, h3, h4, p, ul, ol, dl, dd, figure {
   .hero-caption {
     flex-direction: column;
     gap: 2px;
+  }
+
+  .filter-tabs {
+    gap: 2px;
+  }
+
+  .filter-tab {
+    padding: 8px 8px 10px;
+    font-size: 12.5px;
+  }
+
+  .filter-tab.is-active::after {
+    left: 8px;
+    right: 8px;
   }
 }
 

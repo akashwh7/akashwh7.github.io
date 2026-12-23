@@ -395,10 +395,11 @@ spec:
     {
       period: "April 2021 — Present",
       location: "Pune, India",
-      role: "Senior Consultant – DevOps & AI Engineering",
+      role: "Senior Consultant – Forward Deployed Engineer (FDE), DevOps & AI",
       company: "Deloitte",
       summary: "Key engagements: Pfizer (Healthcare) and Kroger (Consumer). Leading a team of 3 DevOps engineers across capacity planning, architecture reviews, and root cause analysis.",
       bullets: [
+        "Operated as a Forward Deployed Engineer (FDE) embedded with enterprise client, internal engineering, and product teams — translating technical requirements directly into architecture designs, implementation plans, and production AI/ML and cloud deliverables.",
         "Designed and built Scriptify, a developer self-service portal automating starter app deployment (backend infrastructure, CI/CD pipelines, AWS IRSA roles, secrets, and Helm charts), PostgreSQL database/user provisioning, and LiteLLM key management.",
         "Deployed multiple machine learning services and generative AI agents across AWS and Google Cloud environments.",
         "Led migration of a GKE-based architecture to Google Cloud Run, achieving reported cost savings of 90% and a 40% increase in performance.",

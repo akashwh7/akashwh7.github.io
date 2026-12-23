@@ -642,6 +642,8 @@ h1, h2, h3, h4, p, ul, ol, dl, dd, figure {
   display: inline-flex;
   align-items: center;
   gap: 4px;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 /* ==========================================================================
@@ -1105,8 +1107,8 @@ h1, h2, h3, h4, p, ul, ol, dl, dd, figure {
    ========================================================================== */
 
 .cert-verify {
-  display: inline-block;
-  margin-left: 8px;
+  display: block;
+  margin-top: 3px;
   font-family: var(--font-mono);
   font-size: 11px;
   color: var(--accent);
@@ -1142,6 +1144,8 @@ h1, h2, h3, h4, p, ul, ol, dl, dd, figure {
   background: var(--surface);
   border: 1px solid var(--border);
   color: var(--text-muted);
+  white-space: nowrap;
+  flex-shrink: 0;
   transition: color 0.18s var(--ease), border-color 0.18s var(--ease);
 }
 
@@ -1182,12 +1186,12 @@ h1, h2, h3, h4, p, ul, ol, dl, dd, figure {
 }
 
 .sp-tab {
-  padding: 10px 16px;
+  padding: 9px 11px;
   background: transparent;
   border: none;
   border-bottom: 2px solid transparent;
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 11px;
   color: var(--text-muted);
   white-space: nowrap;
 }

@@ -528,7 +528,7 @@ spec:
       date: "Dec 2020",
       readTime: "4 min read",
       title: "How I passed the AWS Solutions Architect Associate exam on my first try",
-      excerpt: "Migrated from my original portfolio: study path, practice test strategy, and resources that actually helped.",
+      excerpt: "Study path, practice test strategy, and resources that helped me clear SAA-C02.",
       body: [
         "I passed the AWS Certified Solutions Architect – Associate (SAA-C02) exam on 12th December 2020. I initially started with ACloudGuru and YouTube for an introduction to the AWS console, which helped get oriented quickly, though it wasn't deep enough on its own.",
         "Switching to Stephane Maarek's in-depth course alongside official AWS documentation made the biggest difference — especially the hands-on labs. Once comfortable with the services, I used Jon Bonso's (Tutorials Dojo) practice exams and cheat sheets to build exam pacing and aim consistently above 80% before scheduling.",
@@ -936,22 +936,34 @@ function renderContactLinks() {
    ========================================================================== */
 
 function buildArchSvg(steps) {
-  const w = 680;
-  const h = 92;
+  const w = 760;
+  const h = 96;
   const count = steps.length;
-  const gap = 18;
-  const boxW = (w - 24 - gap * (count - 1)) / count;
+  const gap = 14;
+  const boxW = (w - 20 - gap * (count - 1)) / count;
   const nodes = steps
     .map((label, i) => {
-      const x = 12 + i * (boxW + gap);
+      const x = 10 + i * (boxW + gap);
+      const cx = x + boxW / 2;
+      let textEl;
+      if (label.length > 13 && label.includes(" ")) {
+        const words = label.split(" ");
+        const mid = Math.ceil(words.length / 2);
+        const l1 = words.slice(0, mid).join(" ").replace(/\/$/, "");
+        const l2 = words.slice(mid).join(" ").replace(/^\//, "");
+        textEl = `<text x="${cx}" y="44" text-anchor="middle" fill="var(--text)" font-family="JetBrains Mono, monospace" font-size="9.6" font-weight="500">${escapeHtml(l1)}</text>
+                  <text x="${cx}" y="57" text-anchor="middle" fill="var(--text)" font-family="JetBrains Mono, monospace" font-size="9.6" font-weight="500">${escapeHtml(l2)}</text>`;
+      } else {
+        textEl = `<text x="${cx}" y="51" text-anchor="middle" fill="var(--text)" font-family="JetBrains Mono, monospace" font-size="9.6" font-weight="500">${escapeHtml(label)}</text>`;
+      }
       const arrow =
         i < count - 1
           ? `<line x1="${x + boxW + 2}" y1="${h / 2}" x2="${x + boxW + gap - 4}" y2="${h / 2}" stroke="var(--accent)" stroke-width="1.5" />
              <polyline points="${x + boxW + gap - 8},${h / 2 - 4} ${x + boxW + gap - 3},${h / 2} ${x + boxW + gap - 8},${h / 2 + 4}" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />`
           : "";
       return `
-        <rect x="${x}" y="22" width="${boxW}" height="48" rx="6" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1" />
-        <text x="${x + boxW / 2}" y="50" text-anchor="middle" fill="var(--text)" font-family="JetBrains Mono, monospace" font-size="10.2" font-weight="500">${escapeHtml(label)}</text>
+        <rect x="${x}" y="20" width="${boxW}" height="56" rx="6" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1" />
+        ${textEl}
         ${arrow}`;
     })
     .join("");
@@ -993,7 +1005,11 @@ function bindScriptifyPreview(root) {
   const panel = $("[data-sp-panel]", root);
   if (!panel) return;
   const render = (key) => {
-    tabs.forEach((t) => t.classList.toggle("is-active", t.dataset.spTab === key));
+    tabs.forEach((t) => {
+      const active = t.dataset.spTab === key;
+      t.classList.toggle("is-active", active);
+      t.setAttribute("aria-selected", String(active));
+    });
     panel.innerHTML = SCRIPTIFY_TABS[key].rows
       .map(
         ([k, v]) => `
@@ -1069,9 +1085,9 @@ function openProjectModal(id, updateHash = false) {
       <h3>Interactive Workflow Preview (Sample Data)</h3>
       <div class="scriptify-preview">
         <div class="sp-tabs" role="tablist" aria-label="Scriptify portal workflows">
-          <button type="button" class="sp-tab is-active" data-sp-tab="app">Starter App</button>
-          <button type="button" class="sp-tab" data-sp-tab="postgres">PostgreSQL</button>
-          <button type="button" class="sp-tab" data-sp-tab="litellm">LiteLLM Keys</button>
+          <button type="button" class="sp-tab is-active" role="tab" aria-selected="true" data-sp-tab="app">Starter App</button>
+          <button type="button" class="sp-tab" role="tab" aria-selected="false" data-sp-tab="postgres">PostgreSQL</button>
+          <button type="button" class="sp-tab" role="tab" aria-selected="false" data-sp-tab="litellm">LiteLLM Keys</button>
         </div>
         <div class="sp-panel" data-sp-panel></div>
       </div>
@@ -1298,7 +1314,15 @@ function initInteractions() {
     if (e.target === backdrop) closeModal();
   });
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && !backdrop.hidden) closeModal();
+    if (e.key === "Escape") {
+      if (!backdrop.hidden) {
+        closeModal();
+      } else if (!mobileNav.hidden) {
+        mobileNav.hidden = true;
+        menuBtn.setAttribute("aria-expanded", "false");
+        menuBtn.focus();
+      }
+    }
     trapModalFocus(e);
   });
 

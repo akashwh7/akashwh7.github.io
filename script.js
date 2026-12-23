@@ -1,19 +1,20 @@
 /* ==========================================================================
-   Centralized Portfolio Data — Sourced from Akash Mehta's Resume & Projects
+   Centralized Portfolio Data — Sourced from Akash Mehta's Resume & GitHub
    ========================================================================== */
 
 const PORTFOLIO_DATA = {
   profile: {
     name: "Akash Mehta",
     monogram: "am.",
-    eyebrow: "Senior Consultant · DevOps & MLOps",
+    eyebrow: "Senior Consultant · FDE · DevOps & MLOps",
     location: "Pune, Maharashtra, India · UTC+5:30",
     availability: "Senior Consultant at Deloitte",
     email: "akash.mehta@hotmail.com",
     github: "https://github.com/akashwh7",
     linkedin: "https://linkedin.com/in/akashwh7",
+    resumePdf: "assets/Akash_Mehta_Resume.pdf",
     summary:
-      "DevOps and MLOps professional with 6+ years of experience designing, automating, deploying, and operating cloud-native platforms across AWS, Google Cloud, and on-premises environments. Experienced in Kubernetes architecture, infrastructure as code, CI/CD, ML workflow orchestration, GenAI/ML service deployment, and cloud cost optimization.",
+      "DevOps and MLOps professional with 6+ years of experience designing, automating, deploying, and operating cloud-native platforms across AWS, Google Cloud, and air-gapped on-premises environments. Experienced in Forward Deployed Engineering (FDE), Kubernetes architecture, infrastructure as code, CI/CD, ML workflow orchestration, GenAI/ML service deployment, and cloud cost optimization.",
     metrics: [
       { value: "90%", label: "Reported cost savings migrating GKE to Google Cloud Run (+40% performance)" },
       { value: "2,800+", label: "Retail stores supported by air-gapped multi-master RKE2 Kubernetes" },
@@ -31,9 +32,10 @@ const PORTFOLIO_DATA = {
       summary:
         "Internal developer platform to deploy starter applications end-to-end — automating backend infrastructure, CI/CD pipelines, AWS IRSA roles, secrets, Helm charts, PostgreSQL databases and users, and LiteLLM key management.",
       impact: "Starter apps · Postgres · LiteLLM keys",
-      image: "assets/scriptify.jpg",
+      image: "assets/scriptify.webp",
       imageAlt: "Minimalist modular anodized aluminum switches representing a developer self-service portal",
       role: "Designer & Lead Engineer",
+      hasPortalPreview: true,
       stack: ["Kubernetes", "Helm", "AWS IRSA", "CI/CD Pipelines", "Secrets Management", "PostgreSQL", "LiteLLM"],
       metrics: [
         { value: "1 Portal", label: "Unified self-service UI for apps, databases & AI keys" },
@@ -71,8 +73,8 @@ ai:
       summary:
         "Led the migration of a Google Kubernetes Engine (GKE)-based architecture to serverless Google Cloud Run — cutting cluster overhead and earning a Deloitte Applause Award.",
       impact: "90% cost savings · +40% performance",
-      image: "assets/gpu-cluster.jpg",
-      imageAlt: "Matte black server infrastructure and clean fiber-optic cabling",
+      image: "assets/cloud-run.webp",
+      imageAlt: "Floating ultra-thin brushed aluminum layers representing serverless autoscaling on Cloud Run",
       role: "Senior Consultant · Deloitte",
       stack: ["Google Cloud Run", "GKE", "Docker", "Terraform", "CI/CD", "Anthos Service Mesh"],
       metrics: [
@@ -113,8 +115,8 @@ ai:
       summary:
         "Designed and configured a highly available, multi-master RKE2 Kubernetes cluster inside an air-gapped on-premises VMware vSphere environment supporting 2,800+ retail stores.",
       impact: "2,800+ stores · HA air-gapped K8s",
-      image: "assets/gpu-cluster.jpg",
-      imageAlt: "Clean geometric fiber cabling on dark enterprise server racks",
+      image: "assets/gpu-cluster.webp",
+      imageAlt: "Matte black enterprise server blades and structured fiber-optic cabling",
       role: "Senior Consultant · Deloitte (Kroger)",
       stack: ["RKE2", "Kubernetes", "VMware vSphere", "Linux", "Helm", "Private Registry"],
       metrics: [
@@ -148,7 +150,7 @@ disable:
       summary:
         "Deployed machine learning services and generative AI agents across AWS and GCP, orchestrating pipelines with AWS AgentCore, SageMaker, Vertex AI Pipelines, Cloud Composer, and Langfuse observability.",
       impact: "AWS + GCP · Langfuse award",
-      image: "assets/ai-system.jpg",
+      image: "assets/ai-system.webp",
       imageAlt: "Layered frosted glass prism sculpture representing AI workflows and retrieval pathways",
       role: "Senior Consultant · Deloitte",
       stack: ["AWS AgentCore", "AWS SageMaker", "Vertex AI", "Kubeflow", "Cloud Composer", "Langfuse", "Python"],
@@ -183,7 +185,7 @@ def ml_workflow(project: str, region: str, model_uri: str):
       summary:
         "Standardized end-to-end CI/CD pipelines for FastAPI, Spring Boot, React, and Node.js with SonarQube, Snyk, keyless OIDC, cross-account AWS IAM, OPA Gatekeeper, and Anthos Service Mesh.",
       impact: "Keyless OIDC · OPA + Snyk + SonarQube",
-      image: "assets/mlops-pipeline.jpg",
+      image: "assets/mlops-pipeline.webp",
       imageAlt: "Precision milled graphite blocks and sage glass plates arranged in linear flow",
       role: "Senior Consultant · Deloitte",
       stack: ["GitHub Actions", "OIDC", "OPA Gatekeeper", "SonarQube", "Snyk", "Anthos Service Mesh", "Dynatrace"],
@@ -223,8 +225,8 @@ jobs:
       summary:
         "Migrated 40+ web, database, and DNS applications from DigitalOcean to AWS within one month while managing 90+ Linux servers running LEMP/LAMP stacks.",
       impact: "40+ apps in 1 mo · 90+ Linux hosts",
-      image: "assets/gpu-cluster.jpg",
-      imageAlt: "Server blades and structured network cabling representing cloud migration",
+      image: "assets/aws-migration.webp",
+      imageAlt: "Stepped sequence of matte graphite and brushed silver blocks representing cloud fleet migration",
       role: "System Administrator · Skovian",
       stack: ["AWS", "Linux", "LEMP / LAMP", "Nginx", "Apache", "SSL/TLS", "DNS", "Bash"],
       metrics: [
@@ -246,6 +248,33 @@ set -euo pipefail
 STAMP=$(date +%Y%m%d-%H%M)
 tar -czf "/backups/www-\${STAMP}.tar.gz" /var/www/
 nginx -t && systemctl is-active --quiet nginx`
+    }
+  ],
+
+  repos: [
+    {
+      name: "terraform-aws-infra",
+      lang: "HCL",
+      desc: "Terraform modules to provision VPC, subnets, security groups, IGW, route tables, and EC2 with Nginx.",
+      url: "https://github.com/akashwh7/terraform-aws-infra"
+    },
+    {
+      name: "kube-poc",
+      lang: "JavaScript",
+      desc: "Kubernetes deployment and GitHub Actions CI/CD proof of concept.",
+      url: "https://github.com/akashwh7/kube-poc"
+    },
+    {
+      name: "multi-k8s",
+      lang: "JavaScript",
+      desc: "Multi-service client/worker Fibonacci application orchestrated on Kubernetes.",
+      url: "https://github.com/akashwh7/multi-k8s"
+    },
+    {
+      name: "mysql-database-backups-script",
+      lang: "Shell",
+      desc: "Automated Shell script for scheduled MySQL database backups.",
+      url: "https://github.com/akashwh7/mysql-database-backups-script"
     }
   ],
 
@@ -398,17 +427,39 @@ spec:
       role: "Senior Consultant – Forward Deployed Engineer (FDE), DevOps & AI",
       company: "Deloitte",
       summary: "Key engagements: Pfizer (Healthcare) and Kroger (Consumer). Leading a team of 3 DevOps engineers across capacity planning, architecture reviews, and root cause analysis.",
+      groups: [
+        {
+          label: "FDE & GenAI Delivery",
+          items: [
+            "Operated as a Forward Deployed Engineer (FDE) embedded with enterprise client, internal engineering, and product teams — translating technical requirements directly into architecture designs, implementation plans, and production AI/ML and cloud deliverables.",
+            "Designed and built Scriptify, a developer self-service portal automating starter app deployment (backend infrastructure, CI/CD pipelines, AWS IRSA roles, secrets, and Helm charts), PostgreSQL database/user provisioning, and LiteLLM key management.",
+            "Deployed multiple machine learning services and generative AI agents across AWS and Google Cloud environments.",
+            "Orchestrated AI/ML workflows using AWS AgentCore, SageMaker, Cloud Composer (Apache Airflow), and Vertex AI Pipelines (Kubeflow); resolved Langfuse performance bottlenecks and built monitoring dashboards."
+          ]
+        },
+        {
+          label: "Kubernetes, Cloud & Cost Optimization",
+          items: [
+            "Led migration of a GKE-based architecture to Google Cloud Run, achieving reported cost savings of 90% and a 40% increase in performance.",
+            "Designed and configured a highly available, multi-master RKE2 Kubernetes cluster in an air-gapped on-premises VMware vSphere environment supporting 2,800+ stores.",
+            "Created solution architecture diagrams and provisioned infrastructure as code using Terraform and AWS CloudFormation."
+          ]
+        },
+        {
+          label: "CI/CD, Security & Leadership",
+          items: [
+            "Implemented OPA Gatekeeper for policy management, keyless OIDC authentication, cross-account IAM/trust policies, and Anthos Service Mesh for observability and sidecar proxies.",
+            "Built end-to-end CI/CD pipelines for FastAPI, Spring Boot, React, and Node.js applications integrating unit testing, SonarQube, and Snyk security scanning.",
+            "Earned seven Deloitte Applause and Spot Awards for delivery, automation, containerization, release coordination, and operational improvements."
+          ]
+        }
+      ],
       bullets: [
         "Operated as a Forward Deployed Engineer (FDE) embedded with enterprise client, internal engineering, and product teams — translating technical requirements directly into architecture designs, implementation plans, and production AI/ML and cloud deliverables.",
         "Designed and built Scriptify, a developer self-service portal automating starter app deployment (backend infrastructure, CI/CD pipelines, AWS IRSA roles, secrets, and Helm charts), PostgreSQL database/user provisioning, and LiteLLM key management.",
-        "Deployed multiple machine learning services and generative AI agents across AWS and Google Cloud environments.",
-        "Led migration of a GKE-based architecture to Google Cloud Run, achieving reported cost savings of 90% and a 40% increase in performance.",
-        "Orchestrated AI/ML workflows using AWS AgentCore, SageMaker, Cloud Composer (Apache Airflow), and Vertex AI Pipelines (Kubeflow).",
-        "Designed and configured a highly available, multi-master RKE2 Kubernetes cluster in an air-gapped on-premises VMware vSphere environment supporting 2,800+ stores.",
-        "Implemented OPA Gatekeeper for policy management, keyless OIDC authentication, cross-account IAM/trust policies, and Anthos Service Mesh for observability and sidecar proxies.",
-        "Built end-to-end CI/CD pipelines for FastAPI, Spring Boot, React, and Node.js applications integrating unit testing, SonarQube, and Snyk security scanning.",
-        "Created solution architecture diagrams and provisioned infrastructure as code using Terraform and AWS CloudFormation.",
-        "Earned seven Deloitte Applause and Spot Awards for delivery, automation, containerization, release coordination, and operational improvements."
+        "Deployed multiple ML services and generative AI agents across AWS and GCP using AgentCore, SageMaker, Cloud Composer, Vertex AI Pipelines, and Langfuse monitoring.",
+        "Led GKE-to-Google Cloud Run migration (reported 90% cost savings, +40% performance) and designed HA multi-master air-gapped RKE2 Kubernetes supporting 2,800+ stores.",
+        "Implemented OPA Gatekeeper, keyless OIDC, cross-account IAM/trust policies, Anthos Service Mesh, and CI/CD pipelines with SonarQube and Snyk."
       ]
     },
     {
@@ -437,13 +488,73 @@ spec:
     }
   ],
 
+  notes: [
+    {
+      id: "gke-to-cloud-run-lessons",
+      date: "Engineering Note",
+      readTime: "4 min read",
+      title: "GKE to Google Cloud Run: cutting cluster overhead by 90%",
+      excerpt: "When serverless containers beat managed Kubernetes — and the workload checks to run before migrating.",
+      body: [
+        "Kubernetes shines when you need fine-grained control, stateful workloads, or custom sidecars. For spiky stateless APIs, though, paying for always-on GKE worker nodes and patching node pools quietly dominates your cloud bill.",
+        "On a client workload at Deloitte, we audited sidecar dependencies, ingress patterns, and cold-start sensitivity before moving eligible services to Google Cloud Run via Terraform and CI/CD.",
+        "The result earned a Deloitte Applause Award in August 2022: reported 90% cost savings alongside a 40% performance improvement — while drastically reducing ongoing operational toil."
+      ],
+      takeaways: [
+        "Audit stateful requirements, daemonsets, and sidecar proxies before choosing serverless vs. GKE.",
+        "Keep deployment templates declarative in Terraform so moving services between environments stays repeatable.",
+        "Measure both cost-per-request and p95 latency before and after cutover."
+      ]
+    },
+    {
+      id: "airgapped-rke2-vsphere",
+      date: "Engineering Note",
+      readTime: "5 min read",
+      title: "Running HA multi-master RKE2 in an air-gapped vSphere environment",
+      excerpt: "Design notes from supporting 2,800+ retail stores with zero outbound internet access.",
+      body: [
+        "Air-gapped Kubernetes forces every hidden dependency into the open: container images, OS packages, Helm charts, TLS certificates, and registry authentication all have to live inside the perimeter.",
+        "For a large retail engagement supporting more than 2,800 stores on VMware vSphere, we designed a highly available multi-master RKE2 cluster paired with private artifact mirroring so control-plane failures and upgrades never interrupted store workloads.",
+        "Keeping registries, SAN certificates, and Helm values versioned from day one turned what usually feels like fragile snowflake infrastructure into a predictable operating model."
+      ],
+      takeaways: [
+        "Mirror every container image, chart, and OS dependency internally before deployment day.",
+        "Use a multi-master control plane with explicit internal TLS SANs for resilience.",
+        "Test offline upgrade and rollback paths inside staging before touching production."
+      ]
+    },
+    {
+      id: "aws-saa-exam",
+      date: "Dec 2020",
+      readTime: "4 min read",
+      title: "How I passed the AWS Solutions Architect Associate exam on my first try",
+      excerpt: "Migrated from my original portfolio: study path, practice test strategy, and resources that actually helped.",
+      body: [
+        "I passed the AWS Certified Solutions Architect – Associate (SAA-C02) exam on 12th December 2020. I initially started with ACloudGuru and YouTube for an introduction to the AWS console, which helped get oriented quickly, though it wasn't deep enough on its own.",
+        "Switching to Stephane Maarek's in-depth course alongside official AWS documentation made the biggest difference — especially the hands-on labs. Once comfortable with the services, I used Jon Bonso's (Tutorials Dojo) practice exams and cheat sheets to build exam pacing and aim consistently above 80% before scheduling.",
+        "Above all, hands-on time matters: I had about a year of practical AWS console and CLI experience going into the exam, and I recommend at least 6 months of real tinkering before sitting for it."
+      ],
+      takeaways: [
+        "Pair one thorough course (e.g., Stephane Maarek) with official AWS docs rather than skimming multiple beginner videos.",
+        "Use timed practice tests (Tutorials Dojo) to sharpen time management and target 80%+ before exam day.",
+        "Get hands-on console and CLI practice — real troubleshooting intuition beats memorization."
+      ],
+      resources: [
+        { label: "AWS Official Documentation", url: "https://docs.aws.amazon.com/" },
+        { label: "Tutorials Dojo Cheat Sheets", url: "https://tutorialsdojo.com/links-to-all-aws-cheat-sheets/" },
+        { label: "AWS Certification Portal", url: "https://aws.amazon.com/certification/certified-solutions-architect-associate/" }
+      ]
+    }
+  ],
+
+  // Replace issuer verifyUrl values with your personal Credly badge URLs anytime
   certifications: [
-    { name: "Anthropic Claude Certified Architect – Foundations", date: "Dec 2026" },
-    { name: "AWS Certified AI Practitioner", date: "Apr 2025" },
-    { name: "HashiCorp Certified: Terraform Associate", date: "Dec 2022" },
-    { name: "AWS Certified Solutions Architect – Professional", date: "Mar 2022" },
-    { name: "AWS Certified Solutions Architect – Associate", date: "Dec 2020" },
-    { name: "Red Hat Certified System Administrator (RHCSA)", date: "Mar 2018" }
+    { name: "Anthropic Claude Certified Architect – Foundations", date: "Dec 2026", verifyUrl: "https://www.anthropic.com/" },
+    { name: "AWS Certified AI Practitioner", date: "Apr 2025", verifyUrl: "https://aws.amazon.com/certification/certified-ai-practitioner/" },
+    { name: "HashiCorp Certified: Terraform Associate", date: "Dec 2022", verifyUrl: "https://developer.hashicorp.com/certifications/infrastructure-automation" },
+    { name: "AWS Certified Solutions Architect – Professional", date: "Mar 2022", verifyUrl: "https://aws.amazon.com/certification/certified-solutions-architect-professional/" },
+    { name: "AWS Certified Solutions Architect – Associate", date: "Dec 2020", verifyUrl: "https://aws.amazon.com/certification/certified-solutions-architect-associate/" },
+    { name: "Red Hat Certified System Administrator (RHCSA)", date: "Mar 2018", verifyUrl: "https://www.redhat.com/en/services/certification/rhcsa" }
   ],
 
   awards: [
@@ -558,7 +669,7 @@ function renderProjects(filter = "all") {
         id="project-card-${escapeHtml(p.id)}"
       >
         <div class="project-thumb-wrap">
-          <img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.imageAlt)}" class="project-thumb" loading="lazy" width="760" height="427" />
+          <img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.imageAlt)}" class="project-thumb" loading="lazy" width="960" height="540" />
         </div>
         <div class="project-body">
           <div class="project-meta-row">
@@ -577,8 +688,24 @@ function renderProjects(filter = "all") {
     .join("");
 
   $$(".project-card", grid).forEach((card) => {
-    card.addEventListener("click", () => openProjectModal(card.dataset.projectId));
+    card.addEventListener("click", () => openProjectModal(card.dataset.projectId, true));
   });
+}
+
+function renderOpenSource() {
+  $("#oss-grid").innerHTML = PORTFOLIO_DATA.repos
+    .map(
+      (r) => `
+      <a href="${escapeHtml(r.url)}" target="_blank" rel="noreferrer" class="oss-card">
+        <div class="oss-card-top">
+          <span class="oss-repo-name">${escapeHtml(r.name)}</span>
+          <span class="oss-lang">${escapeHtml(r.lang)}</span>
+        </div>
+        <p class="oss-desc">${escapeHtml(r.desc)}</p>
+        <span class="oss-link">View repo ↗</span>
+      </a>`
+    )
+    .join("");
 }
 
 function initFilters() {
@@ -688,8 +815,22 @@ function renderCapabilities() {
 
 function renderExperience() {
   $("#experience-list").innerHTML = PORTFOLIO_DATA.experience
-    .map(
-      (e) => `
+    .map((e) => {
+      const bodyHtml = e.groups
+        ? e.groups
+            .map(
+              (g) => `
+              <p class="exp-group-label">${escapeHtml(g.label)}</p>
+              <ul class="exp-bullets">
+                ${g.items.map((b) => `<li>${escapeHtml(b)}</li>`).join("")}
+              </ul>`
+            )
+            .join("")
+        : `<ul class="exp-bullets">
+            ${e.bullets.map((b) => `<li>${escapeHtml(b)}</li>`).join("")}
+          </ul>`;
+
+      return `
       <article class="exp-row reveal">
         <div class="exp-period">
           ${escapeHtml(e.period)}
@@ -698,13 +839,32 @@ function renderExperience() {
         <div>
           <h3 class="exp-role">${escapeHtml(e.role)} · <span class="exp-company">${escapeHtml(e.company)}</span></h3>
           <p class="exp-summary">${escapeHtml(e.summary)}</p>
-          <ul class="exp-bullets">
-            ${e.bullets.map((b) => `<li>${escapeHtml(b)}</li>`).join("")}
-          </ul>
+          ${bodyHtml}
         </div>
-      </article>`
+      </article>`;
+    })
+    .join("");
+}
+
+function renderNotes() {
+  const list = $("#notes-list");
+  list.innerHTML = PORTFOLIO_DATA.notes
+    .map(
+      (n) => `
+      <button type="button" class="note-row" data-note-id="${escapeHtml(n.id)}" id="note-${escapeHtml(n.id)}">
+        <span class="note-date">${escapeHtml(n.date)}</span>
+        <span>
+          <span class="note-title">${escapeHtml(n.title)}</span>
+          <span class="note-excerpt">${escapeHtml(n.excerpt)}</span>
+        </span>
+        <span class="note-meta">${escapeHtml(n.readTime)} →</span>
+      </button>`
     )
     .join("");
+
+  $$(".note-row", list).forEach((btn) => {
+    btn.addEventListener("click", () => openNoteModal(btn.dataset.noteId, true));
+  });
 }
 
 function renderCredentials() {
@@ -712,7 +872,10 @@ function renderCredentials() {
     .map(
       (c) => `
       <div class="cred-row">
-        <span class="cred-title">${escapeHtml(c.name)}</span>
+        <div>
+          <span class="cred-title">${escapeHtml(c.name)}</span>
+          ${c.verifyUrl ? `<a href="${escapeHtml(c.verifyUrl)}" target="_blank" rel="noreferrer" class="cert-verify">Issuer info ↗</a>` : ""}
+        </div>
         <span class="cred-date">${escapeHtml(c.date)}</span>
       </div>`
     )
@@ -743,10 +906,13 @@ function renderCredentials() {
 function renderContactLinks() {
   const p = PORTFOLIO_DATA.profile;
   $("#contact-links").innerHTML = `
-    <a href="mailto:${escapeHtml(p.email)}" class="contact-link-row" id="contact-email-link">
+    <div class="contact-link-row" id="contact-email-row">
       <span class="contact-link-label">Email</span>
-      <span>${escapeHtml(p.email)}</span>
-    </a>
+      <span class="contact-email-actions">
+        <a href="mailto:${escapeHtml(p.email)}" id="contact-email-link" class="contact-inline-link">${escapeHtml(p.email)}</a>
+        <button type="button" class="btn-link-mono" id="contact-copy-email">Copy</button>
+      </span>
+    </div>
     <a href="${escapeHtml(p.github)}" target="_blank" rel="noreferrer" class="contact-link-row" id="contact-github-link">
       <span class="contact-link-label">GitHub</span>
       <span>github.com/akashwh7 ↗</span>
@@ -754,11 +920,19 @@ function renderContactLinks() {
     <a href="${escapeHtml(p.linkedin)}" target="_blank" rel="noreferrer" class="contact-link-row" id="contact-linkedin-link">
       <span class="contact-link-label">LinkedIn</span>
       <span>in/akashwh7 ↗</span>
+    </a>
+    <a href="${escapeHtml(p.resumePdf)}" download="Akash_Mehta_Resume.pdf" class="contact-link-row" id="contact-resume-link">
+      <span class="contact-link-label">Resume</span>
+      <span>Download PDF ↓</span>
     </a>`;
+
+  $("#contact-copy-email").addEventListener("click", () =>
+    copyText(p.email, `Copied ${p.email}`)
+  );
 }
 
 /* ==========================================================================
-   Modal Architecture Diagram SVG
+   Modal Helpers, Focus Trap, Deep Links & Interactive Scriptify Preview
    ========================================================================== */
 
 function buildArchSvg(steps) {
@@ -784,17 +958,71 @@ function buildArchSvg(steps) {
   return `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Architecture flow: ${escapeHtml(steps.join(" to "))}">${nodes}</svg>`;
 }
 
-/* ==========================================================================
-   Modal Controllers
-   ========================================================================== */
+const SCRIPTIFY_TABS = {
+  app: {
+    label: "Starter App",
+    rows: [
+      ["Service", "orders-api (template: starter-backend)"],
+      ["Backend Infra & Helm", "VPC bindings, Helm chart & values rendered"],
+      ["CI/CD Pipeline", "GitHub Actions workflow & checks wired"],
+      ["AWS IRSA & Secrets", "Least-privilege role + secret store mounted"]
+    ]
+  },
+  postgres: {
+    label: "PostgreSQL",
+    rows: [
+      ["Database", "orders_db (provisioned)"],
+      ["App User", "orders_app (read/write, secret synced)"],
+      ["Read-Only User", "orders_ro (scoped SELECT role)"],
+      ["Secret Binding", "Injected into pod env via secret ref"]
+    ]
+  },
+  litellm: {
+    label: "LiteLLM Keys",
+    rows: [
+      ["Virtual Key", "sk-scriptify-•••• (team: platform-apps)"],
+      ["Lifecycle", "Self-service issue, rotate & revoke"],
+      ["Governance", "Per-team attribution, no shared raw keys"],
+      ["Observability", "Callbacks wired to tracing dashboards"]
+    ]
+  }
+};
+
+function bindScriptifyPreview(root) {
+  const tabs = $$("[data-sp-tab]", root);
+  const panel = $("[data-sp-panel]", root);
+  if (!panel) return;
+  const render = (key) => {
+    tabs.forEach((t) => t.classList.toggle("is-active", t.dataset.spTab === key));
+    panel.innerHTML = SCRIPTIFY_TABS[key].rows
+      .map(
+        ([k, v]) => `
+        <div class="sp-row">
+          <span class="sp-key">${escapeHtml(k)}</span>
+          <span class="sp-val">${escapeHtml(v)}</span>
+        </div>`
+      )
+      .join("");
+  };
+  tabs.forEach((t) => t.addEventListener("click", () => render(t.dataset.spTab)));
+  render("app");
+}
 
 const backdrop = $("#modal-backdrop");
+const dialog = $("#modal-dialog");
+const shareBtn = $("#modal-share-btn");
 let lastFocused = null;
+let currentShareHash = "";
 
-function openModal(metaText, htmlContent) {
+function openModal(metaText, htmlContent, shareHash = "") {
   lastFocused = document.activeElement;
+  currentShareHash = shareHash;
   $("#modal-meta").textContent = metaText;
   $("#modal-body").innerHTML = htmlContent;
+  shareBtn.hidden = !shareHash;
+  if (shareHash && window.location.hash !== shareHash) {
+    history.replaceState(null, "", shareHash);
+  }
   backdrop.hidden = false;
   requestAnimationFrame(() => backdrop.classList.add("is-open"));
   document.body.style.overflow = "hidden";
@@ -804,15 +1032,51 @@ function openModal(metaText, htmlContent) {
 function closeModal() {
   backdrop.classList.remove("is-open");
   document.body.style.overflow = "";
+  if (currentShareHash && window.location.hash === currentShareHash) {
+    history.replaceState(null, "", window.location.pathname + window.location.search);
+  }
+  currentShareHash = "";
   setTimeout(() => {
     backdrop.hidden = true;
     if (lastFocused && lastFocused.focus) lastFocused.focus();
   }, 180);
 }
 
-function openProjectModal(id) {
+function trapModalFocus(e) {
+  if (e.key !== "Tab" || backdrop.hidden) return;
+  const focusable = $$('a[href], button:not([disabled]):not([hidden]), input, select, textarea, [tabindex]:not([tabindex="-1"])', dialog).filter(
+    (el) => el.offsetParent !== null
+  );
+  if (!focusable.length) return;
+  const first = focusable[0];
+  const last = focusable[focusable.length - 1];
+  if (e.shiftKey && document.activeElement === first) {
+    e.preventDefault();
+    last.focus();
+  } else if (!e.shiftKey && document.activeElement === last) {
+    e.preventDefault();
+    first.focus();
+  }
+}
+
+function openProjectModal(id, updateHash = false) {
   const p = PORTFOLIO_DATA.projects.find((item) => item.id === id);
   if (!p) return;
+
+  const previewHtml = p.hasPortalPreview
+    ? `
+    <div class="modal-section">
+      <h3>Interactive Workflow Preview (Sample Data)</h3>
+      <div class="scriptify-preview">
+        <div class="sp-tabs" role="tablist" aria-label="Scriptify portal workflows">
+          <button type="button" class="sp-tab is-active" data-sp-tab="app">Starter App</button>
+          <button type="button" class="sp-tab" data-sp-tab="postgres">PostgreSQL</button>
+          <button type="button" class="sp-tab" data-sp-tab="litellm">LiteLLM Keys</button>
+        </div>
+        <div class="sp-panel" data-sp-panel></div>
+      </div>
+    </div>`
+    : "";
 
   openModal(
     `${p.categoryLabel} · ${p.year} · ${p.role}`,
@@ -831,6 +1095,8 @@ function openProjectModal(id) {
         )
         .join("")}
     </div>
+
+    ${previewHtml}
 
     <div class="modal-section">
       <h3>Context</h3>
@@ -865,11 +1131,46 @@ function openProjectModal(id) {
         </div>
         <pre><code>${escapeHtml(p.snippet)}</code></pre>
       </div>
-    </div>`
+    </div>`,
+    updateHash ? `#project/${p.id}` : `#project/${p.id}`
   );
 
+  bindScriptifyPreview($("#modal-body"));
   $("#modal-snippet-copy").addEventListener("click", () =>
     copyText(p.snippet, `Copied ${p.snippetTitle}`)
+  );
+}
+
+function openNoteModal(id) {
+  const n = PORTFOLIO_DATA.notes.find((item) => item.id === id);
+  if (!n) return;
+
+  const resourcesHtml = n.resources
+    ? `
+    <div class="modal-section">
+      <h3>Recommended Resources</h3>
+      <ul>
+        ${n.resources.map((r) => `<li><a href="${escapeHtml(r.url)}" target="_blank" rel="noreferrer" class="contact-inline-link">${escapeHtml(r.label)} ↗</a></li>`).join("")}
+      </ul>
+    </div>`
+    : "";
+
+  openModal(
+    `${n.date} · ${n.readTime}`,
+    `
+    <h2 class="modal-title" id="modal-title">${escapeHtml(n.title)}</h2>
+    <p class="modal-lead">${escapeHtml(n.excerpt)}</p>
+    <div class="modal-section">
+      ${n.body.map((para) => `<p style="margin-bottom:14px">${escapeHtml(para)}</p>`).join("")}
+    </div>
+    <div class="modal-section">
+      <h3>Key Takeaways</h3>
+      <ul>
+        ${n.takeaways.map((t) => `<li>${escapeHtml(t)}</li>`).join("")}
+      </ul>
+    </div>
+    ${resourcesHtml}`,
+    `#note/${n.id}`
   );
 }
 
@@ -886,7 +1187,10 @@ function openResumeModal() {
           ${escapeHtml(p.email)} · ${escapeHtml(p.location)}
         </p>
       </div>
-      <button type="button" class="btn btn-sm btn-primary no-print" id="print-resume-btn">Print / Save PDF</button>
+      <div class="resume-actions no-print">
+        <a href="${escapeHtml(p.resumePdf)}" download="Akash_Mehta_Resume.pdf" class="btn btn-sm btn-primary">Download PDF</a>
+        <button type="button" class="btn btn-sm btn-outline" id="print-resume-btn">Print</button>
+      </div>
     </div>
 
     <div class="resume-block">
@@ -942,6 +1246,17 @@ function openResumeModal() {
   $("#print-resume-btn").addEventListener("click", () => window.print());
 }
 
+function handleDeepLink() {
+  const hash = window.location.hash;
+  if (hash.startsWith("#project/")) {
+    const id = hash.slice("#project/".length);
+    if (PORTFOLIO_DATA.projects.some((p) => p.id === id)) openProjectModal(id);
+  } else if (hash.startsWith("#note/")) {
+    const id = hash.slice("#note/".length);
+    if (PORTFOLIO_DATA.notes.some((n) => n.id === id)) openNoteModal(id);
+  }
+}
+
 /* ==========================================================================
    Navigation, Scroll & Init
    ========================================================================== */
@@ -972,13 +1287,22 @@ function initInteractions() {
 
   $("#open-resume-btn").addEventListener("click", openResumeModal);
 
+  shareBtn.addEventListener("click", () => {
+    if (!currentShareHash) return;
+    const url = `${window.location.origin}${window.location.pathname}${currentShareHash}`;
+    copyText(url, "Copied shareable link");
+  });
+
   $("#modal-close").addEventListener("click", closeModal);
   backdrop.addEventListener("click", (e) => {
     if (e.target === backdrop) closeModal();
   });
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && !backdrop.hidden) closeModal();
+    trapModalFocus(e);
   });
+
+  window.addEventListener("hashchange", handleDeepLink);
 
   const reveals = $$(".reveal");
   if ("IntersectionObserver" in window) {
@@ -1003,11 +1327,14 @@ document.addEventListener("DOMContentLoaded", () => {
   initTheme();
   renderMetrics();
   renderProjects("all");
+  renderOpenSource();
   initFilters();
   renderPipeline();
   renderCapabilities();
   renderExperience();
+  renderNotes();
   renderCredentials();
   renderContactLinks();
   initInteractions();
+  handleDeepLink();
 });

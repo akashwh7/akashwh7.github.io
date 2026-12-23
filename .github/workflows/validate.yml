@@ -1,0 +1,45 @@
+name: Validate Static Portfolio
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Verify script.js syntax and top-level evaluation
+        run: |
+          node --check script.js
+          node -e "
+            const fs = require('fs'), vm = require('vm');
+            const code = fs.readFileSync('script.js', 'utf8');
+            const noop = () => ({ addEventListener: () => {}, setAttribute: () => {}, focus: () => {}, classList: { toggle: () => {}, add: () => {}, remove: () => {} }, innerHTML: '', textContent: '', hidden: true, style: {} });
+            vm.runInNewContext(code, {
+              document: { querySelector: noop, querySelectorAll: () => [], addEventListener: () => {}, documentElement: { setAttribute: () => {}, getAttribute: () => 'light' }, body: { style: {} }, activeElement: null },
+              window: { matchMedia: () => ({ matches: false }), addEventListener: () => {}, scrollY: 0, print: () => {}, location: { hash: '', origin: '', pathname: '/', search: '' } },
+              history: { replaceState: () => {} },
+              localStorage: { getItem: () => null, setItem: () => {} },
+              navigator: { clipboard: { writeText: async () => {} } },
+              requestAnimationFrame: (fn) => fn(), setTimeout: () => 0, clearTimeout: () => {}, console
+            });
+            console.log('Top-level execution OK');
+          "
+
+      - name: Verify required files and asset references exist
+        run: |
+          for f in index.html styles.css script.js robots.txt sitemap.xml .nojekyll assets/og-card.png assets/Akash_Mehta_Resume.pdf; do
+            test -f "$f" || { echo "Missing required file: $f"; exit 1; }
+          done
+          grep -oE 'assets/[A-Za-z0-9_.-]+' index.html script.js | sort -u | while read -r asset; do
+            test -f "$asset" || { echo "Broken asset reference: $asset"; exit 1; }
+          done
+          echo "All asset references verified."

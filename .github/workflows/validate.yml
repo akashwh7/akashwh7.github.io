@@ -39,7 +39,7 @@ jobs:
           for f in index.html styles.css script.js robots.txt sitemap.xml .nojekyll assets/og-card.png assets/Akash_Mehta_Resume.pdf; do
             test -f "$f" || { echo "Missing required file: $f"; exit 1; }
           done
-          grep -oE 'assets/[A-Za-z0-9_.-]+' index.html script.js | sort -u | while read -r asset; do
+          grep -hoE 'assets/[A-Za-z0-9_.-]+' index.html script.js | sort -u | while read -r asset; do
             test -f "$asset" || { echo "Broken asset reference: $asset"; exit 1; }
           done
           echo "All asset references verified."
